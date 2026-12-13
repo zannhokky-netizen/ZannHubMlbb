@@ -27,7 +27,11 @@
     };
 
     const nextCustom = {
-      heroes: mergeUnique(currentCustom.heroes, bundle.heroes, (h) => String(Array.isArray(h) ? h[0] : h?.name || "").toLowerCase()),
+      heroes: mergeUnique(
+        currentCustom.heroes,
+        bundle.heroes,
+        (h) => String(Array.isArray(h) ? h[0] : h?.name || "").toLowerCase()
+      ),
       items: mergeUnique(currentCustom.items, bundle.items, (i) => String(i?.name || "").toLowerCase()),
       emblems: mergeUnique(currentCustom.emblems, bundle.emblems, (e) => String(e?.name || "").toLowerCase()),
       spells: mergeUnique(currentCustom.spells, bundle.spells, (s) => String(s?.name || "").toLowerCase()),
