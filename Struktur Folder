@@ -1,7 +1,9 @@
 ZannHubMlbb/
-├── index.html          # File utama aplikasi ZannHubMlbb
+├── index.html
+├── manifest.webmanifest
+├── sw.js
 ├── js/
-│   ├── patch-auto-engine.js
-│   └── unified-auto-verifier.js
+│   ├── unified-auto-verifier.js
+│   └── patch-auto-engine.js
 └── data/
-    └── patch-latest.json   # Opsional: manifest patch untuk auto-sync
+    └── patch-latest.json
