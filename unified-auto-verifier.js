@@ -2,7 +2,9 @@
   "use strict";
 
   function validateHeroEntry(h) {
-    if (!Array.isArray(h) || h.length < 13) return { ok: false, reason: "Format array hero kurang lengkap" };
+    if (!Array.isArray(h) || h.length < 13) {
+      return { ok: false, reason: "Format array hero kurang lengkap" };
+    }
     const name = String(h[0] || "").trim();
     const s1Cd = h[7];
     const s2Cd = h[9];
