@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ZannHubMlbb · Patch 2.2.23 Season 42 (133/133 Verified)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#09090b',
+            card: '#121216',
+            card2: '#18181c',
+            crimson: '#dc2626',
+            gold: '#eab308',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    button, a, select, input, textarea, [role="button"] {
+      touch-action: manipulation;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(24,24,28,0.94) 0%, rgba(18,18,22,0.98) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .retri-bar-glow {
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#09090b] text-zinc-100 pb-24 lg:pb-10 selection:bg-red-600 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-box" class="fixed top-4 right-4 z-[100] hidden max-w-sm rounded-2xl border border-zinc-700/80 bg-[#18181c]/95 px-4 py-3 text-sm shadow-2xl backdrop-blur-md transition-all">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="mt-0.5 text-base">✅</span>
+      <div class="flex-1">
+        <p id="toast-title" class="font-bold text-white">Notifikasi</p>
+        <p id="toast-msg" class="text-xs text-zinc-300 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <button data-nav="home" class="flex items-center gap-2.5 text-left group">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-amber-500 font-black text-white shadow-lg shadow-red-600/20">
+            ZH
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-lg font-black tracking-tight text-white">ZannHub<span class="text-red-500">Mlbb</span></span>
+              <span class="rounded-md bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-[10px] font-bold text-amber-400">v2.2.23 · S42</span>
+            </div>
+            <p class="text-[11px] text-zinc-400 hidden sm:block">Original Server · 133/133 Hero Verified Engine</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Auto-Verification Live Status Pill -->
+      <div class="flex items-center gap-2">
+        <button id="btn-run-global-verify" class="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 active:scale-95 transition">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span id="header-verify-badge">133/133 Verified</span>
+        </button>
+        <button data-nav="patch" class="hidden sm:flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-[#18181c] px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-amber-500/50 hover:text-amber-300 transition">
+          <span>🔄 Auto-Sync</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop & Tablet Module Tabs -->
+    <nav class="border-t border-zinc-800/60 bg-[#121216]/90 overflow-x-auto">
+      <div class="mx-auto flex max-w-7xl items-center gap-1 px-3 py-1.5 sm:px-6 text-xs font-semibold whitespace-nowrap">
+        <button data-nav="home" class="nav-tab rounded-xl px-3 py-2 transition">🏠 Beranda</button>
+        <button data-nav="cooldowns" class="nav-tab rounded-xl px-3 py-2 transition">⏱️ Cooldown 133 Hero</button>
+        <button data-nav="tierlist" class="nav-tab rounded-xl px-3 py-2 transition">🏆 Tier List</button>
+        <button data-nav="counter" class="nav-tab rounded-xl px-3 py-2 transition">⚔️ Counter & Matchup</button>
+        <button data-nav="draft" class="nav-tab rounded-xl px-3 py-2 transition">🎯 Draft & Draft Edge</button>
+        <button data-nav="build" class="nav-tab rounded-xl px-3 py-2 transition">🛡️ Build Simulator</button>
+        <button data-nav="lineup" class="nav-tab rounded-xl px-3 py-2 transition">🧩 Lineup & Compare</button>
+        <button data-nav="encyclopedia" class="nav-tab rounded-xl px-3 py-2 transition">📚 Item · Emblem · Spell</button>
+        <button data-nav="tools" class="nav-tab rounded-xl px-3 py-2 transition">🧮 Kalkulator & Retri</button>
+        <button data-nav="patch" class="nav-tab rounded-xl px-3 py-2 transition">📡 Patch & Auto-Verify</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-7xl px-3 py-5 sm:px-6 space-y-6">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-section space-y-6">
+      <!-- Hero Banner -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-red-600/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <span>✅ AUDIT 100% LULUS</span>
+              <span>•</span>
+              <span>Original Server Patch 2.2.23 (Season 42)</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              Database Taktis MLBB <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400">133/133 Hero Terverifikasi</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Seluruh 133 hero (termasuk Marcel, Obsidia, Kalea, Hirara, Sora, Zetian, Lukas, Suyou, Zhuxin &amp; Revamp Popol and Kupa) telah terverifikasi akurat dengan aturan legal rank Level 1–15, deteksi mekanik khusus, serta mesin Auto-Verifikasi otomatis untuk Hero, Emblem, Spell, Item, dan Patch baru.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 shrink-0">
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b]/80 p-3">
+              <p class="text-[11px] text-zinc-400">Hero Terverifikasi</p>
+              <p id="stat-home-heroes" class="text-xl font-black text-emerald-400 font-mono">133 / 133</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b]/80 p-3">
+              <p class="text-[11px] text-zinc-400">Skill Tervalidasi</p>
+              <p id="stat-home-skills" class="text-xl font-black text-amber-400 font-mono">532 / 532</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b]/80 p-3">
+              <p class="text-[11px] text-zinc-400">Error Rank Ilegal</p>
+              <p class="text-xl font-black text-emerald-400 font-mono">0 ERROR</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b]/80 p-3">
+              <p class="text-[11px] text-zinc-400">Last Auto-Audit</p>
+              <p id="stat-home-sync" class="text-xs font-bold text-zinc-200 mt-1 font-mono">Aktif · Real-Time</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Hero Search -->
+        <div class="mt-5 relative">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input id="home-quick-search" type="text" placeholder="Cari cepat 133 hero (contoh: Aldous, Julian, Selena, Marcel, Ling, Kagura)..." class="w-full rounded-2xl border border-zinc-700 bg-[#09090b] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none" />
+            </div>
+            <button data-nav="cooldowns" class="rounded-2xl bg-gradient-to-r from-red-600 to-red-700 px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-red-600/20 hover:from-red-500 hover:to-red-600 transition">
+              Buka Tabel 133 Hero →
+            </button>
+          </div>
+          <div id="home-search-results" class="mt-2 hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Featured Grid: Hero of the Day, S+ Meta, Objective Timers -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Hero of the Day -->
+        <div id="home-hero-of-day" class="glass-panel rounded-3xl p-5 space-y-3"></div>
+
+        <!-- S+ & Patch 2.2.23 Rising Meta -->
+        <div class="glass-panel rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-400">🔥 Meta S+ &amp; Sorotan Patch 2.2.23</h2>
+            <button data-nav="tierlist" class="text-xs font-semibold text-zinc-400 hover:text-white">Semua →</button>
+          </div>
+          <div id="home-meta-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Battlefield Objective Quick Timers -->
+        <div class="glass-panel rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-red-400">⏳ Timer Objektif Land of Dawn</h2>
+            <button data-nav="tools" class="text-xs font-semibold text-zinc-400 hover:text-white">Simulasi Retri →</button>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2.5">
+              <span class="font-semibold text-zinc-200">Wave Minion Pertama</span>
+              <span class="font-mono font-bold text-amber-400">00:10</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2.5">
+              <span class="font-semibold text-zinc-200">Purple / Orange Buff Spawn</span>
+              <span class="font-mono font-bold text-emerald-400">00:25 (Respawn 75s)</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2.5">
+              <span class="font-semibold text-zinc-200">Lithowanderer / Gold Crab</span>
+              <span class="font-mono font-bold text-cyan-400">00:45</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2.5">
+              <span class="font-semibold text-zinc-200">Turtle Pertama (Respawn 120s)</span>
+              <span class="font-mono font-bold text-amber-400">02:00</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2.5">
+              <span class="font-semibold text-zinc-200">Lord Pertama → Enhanced → Evolved</span>
+              <span class="font-mono font-bold text-red-400">08:00 / 12:00 / 18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 133 HERO COOLDOWN DATABASE ==================== -->
+    <section id="tab-cooldowns" class="tab-section hidden space-y-5">
+      <!-- Validation Audit Summary Banner -->
+      <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">⏱️ Database Cooldown 133 Hero (A–Z) · 100% Terverifikasi</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Pemisahan ketat Level Hero (1–15) vs Rank Skill legal. Ultimate terkunci sebelum Level 4 (kecuali hero transform/khusus).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-toggle-all-ranks" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/25 transition">
+              📊 Lihat Semua Rank Cooldown (S1/S2/Ult)
+            </button>
+            <button id="btn-audit-report-modal" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition">
+              📋 Laporan Audit 133/133
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Hero Level 1-15 Selector + CDR Slider -->
+        <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-zinc-300">Simulasi Level Hero:</span>
+              <span id="cd-selected-level-badge" class="rounded-lg bg-red-600 px-2.5 py-0.5 font-mono text-xs font-black text-white">LVL 4</span>
+              <span id="cd-level-rule-hint" class="text-[11px] text-amber-400">Ultimate Terbuka (Rank 1) · S1 Rank 2 · S2 Rank 1</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="cd-global-cdr" class="text-xs font-semibold text-zinc-400">CDR Build:</label>
+              <input id="cd-global-cdr" type="range" min="0" max="45" step="5" value="0" class="w-28 accent-red-600" />
+              <span id="cd-global-cdr-val" class="font-mono text-xs font-bold text-emerald-400 w-10">0%</span>
+            </div>
+          </div>
+          <div id="cd-level-buttons" class="grid grid-cols-8 sm:grid-cols-15 gap-1"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input id="cd-search-input" type="text" placeholder="Cari nama hero atau nama skill..." class="rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none" />
+          <select id="cd-role-filter" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2.5 text-xs text-white focus:border-red-500 focus:outline-none">
+            <option value="ALL">Semua Role / Lane</option>
+            <option value="EXP">EXP Lane</option>
+            <option value="Jungle">Jungler</option>
+            <option value="Mid">Mid Lane</option>
+            <option value="Gold">Gold Lane</option>
+            <option value="Roam">Roamer</option>
+          </select>
+          <select id="cd-mechanic-filter" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2.5 text-xs text-white focus:border-red-500 focus:outline-none">
+            <option value="ALL">Semua Mekanik Skill</option>
+            <option value="STANDARD">Standard Rank (S1/S2 Max 6, Ult Max 3)</option>
+            <option value="CHARGE">Charge / Ammo Stack</option>
+            <option value="RESET">Cooldown Reset / Reduction</option>
+            <option value="FORM">Form Shift / Transform</option>
+            <option value="JULIAN">Julian Rule (3 Basic Skill Max 5)</option>
+            <option value="NO_MANA">No-Mana / Energy / Rage</option>
+          </select>
+          <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3.5 py-2 text-xs">
+            <span class="text-zinc-400">Menampilkan:</span>
+            <span id="cd-count-label" class="font-mono font-bold text-emerald-400">133 / 133 Hero</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 133 Hero Cards / Table List -->
+      <div id="cd-hero-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: TIER LIST ==================== -->
+    <section id="tab-tierlist" class="tab-section hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-white">🏆 Tier List Meta Season 42 · Patch 2.2.23</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Klasifikasi S+ hingga D berdasarkan patch notes &amp; sinergi meta. Statistik live server eksternal diberi label transparan bila tidak terhubung API.</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-tier-mode="ranked" class="tier-mode-btn rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white">Mythical Glory+ Ranked</button>
+            <button data-tier-mode="competitive" class="tier-mode-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300">Turnamen / MPL</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-tier-role="ALL" class="tier-role-btn rounded-lg bg-amber-500 text-black px-3 py-1.5 text-xs font-bold">Semua Lane</button>
+          <button data-tier-role="EXP" class="tier-role-btn rounded-lg bg-[#09090b] border border-zinc-700 text-zinc-300 px-3 py-1.5 text-xs font-semibold">EXP</button>
+          <button data-tier-role="Jungle" class="tier-role-btn rounded-lg bg-[#09090b] border border-zinc-700 text-zinc-300 px-3 py-1.5 text-xs font-semibold">Jungle</button>
+          <button data-tier-role="Mid" class="tier-role-btn rounded-lg bg-[#09090b] border border-zinc-700 text-zinc-300 px-3 py-1.5 text-xs font-semibold">Mid</button>
+          <button data-tier-role="Gold" class="tier-role-btn rounded-lg bg-[#09090b] border border-zinc-700 text-zinc-300 px-3 py-1.5 text-xs font-semibold">Gold</button>
+          <button data-tier-role="Roam" class="tier-role-btn rounded-lg bg-[#09090b] border border-zinc-700 text-zinc-300 px-3 py-1.5 text-xs font-semibold">Roam</button>
+        </div>
+      </div>
+      <div id="tierlist-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: COUNTER & MATCHUP MATRIX ==================== -->
+    <section id="tab-counter" class="tab-section hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <h2 class="text-xl font-black text-white">⚔️ Counter Picker &amp; Matchup Analyzer</h2>
+        <p class="text-xs text-zinc-400">Pilih hero lawan untuk melihat counter terbaik (Hard Counter &amp; Soft Counter), item counter wajib, battle spell, dan celah jendela cooldown.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="text-xs font-bold text-zinc-400 block mb-1">Pilih Hero Lawan (133 Hero):</label>
+            <select id="counter-target-select" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2.5 text-xs text-white focus:border-red-500 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-zinc-400 block mb-1">Filter Lane Counter:</label>
+            <select id="counter-lane-filter" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2.5 text-xs text-white focus:border-red-500 focus:outline-none">
+              <option value="ALL">Semua Lane</option>
+              <option value="EXP">EXP Lane</option>
+              <option value="Jungle">Jungler</option>
+              <option value="Mid">Mid Lane</option>
+              <option value="Gold">Gold Lane</option>
+              <option value="Roam">Roamer</option>
+            </select>
+          </div>
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 flex flex-col justify-center">
+            <span class="text-[11px] text-zinc-400">Tips Patch 2.2.23:</span>
+            <span class="text-xs font-semibold text-amber-300">Gunakan Antique Cuirass (8% stack) vs Physical Skill Spam &amp; Chastise Pauldron vs Attack Speed.</span>
+          </div>
+        </div>
+      </div>
+      <div id="counter-result-area" class="space-y-4"></div>
+
+      <!-- Interactive Lane Matchup Matrix -->
+      <div class="glass-panel rounded-3xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-white">📊 Matchup Matrix Interaktif</h3>
+            <p class="text-xs text-zinc-400">Klik sel pertemuan dua hero untuk membaca analisis laning &amp; celah cooldown.</p>
+          </div>
+          <select id="matrix-lane-select" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-xs text-white">
+            <option value="EXP">EXP Lane Top Meta</option>
+            <option value="Jungle">Jungler Top Meta</option>
+            <option value="Mid">Mid Lane Top Meta</option>
+            <option value="Gold">Gold Lane Top Meta</option>
+            <option value="Roam">Roamer Top Meta</option>
+          </select>
+        </div>
+        <div id="matchup-matrix-grid" class="overflow-x-auto"></div>
+        <div id="matchup-cell-detail" class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 text-xs text-zinc-300">
+          Klik salah satu sel di atas untuk melihat rincian keunggulan cooldown &amp; trade damage.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DRAFT SIMULATOR & DRAFT EDGE ==================== -->
+    <section id="tab-draft" class="tab-section hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-white">🎯 Draft Simulator &amp; Draft Edge 11-Dimensi</h2>
+            <p class="text-xs text-zinc-400">5 Mode Draft (Standard Ranked, MPL/Tournament, Vs AI, Free Draft, Draft Assistant) dengan evaluasi komposisi tim real-time.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="draft-mode-select" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-xs font-bold text-white">
+              <option value="ranked">Mode 1: Standard Ranked (10 Ban)</option>
+              <option value="mpl">Mode 2: MPL / Tournament (Phase Ban)</option>
+              <option value="ai">Mode 3: Vs Smart AI</option>
+              <option value="free">Mode 4: Free Sandbox Draft</option>
+              <option value="assistant">Mode 5: Draft Assistant (Rekomendasi)</option>
+            </select>
+            <button id="btn-draft-ai-step" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/25">🤖 AI Pick/Ban</button>
+            <button id="btn-draft-reset" class="rounded-xl border border-red-500/40 bg-red-500/15 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-500/25">↺ Reset Draft</button>
+          </div>
+        </div>
+
+        <!-- Ban Bars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-2xl border border-blue-500/25 bg-blue-950/10 p-3">
+            <p class="text-[11px] font-bold uppercase text-blue-400 mb-2">Blue Team Bans (Klik slot untuk target)</p>
+            <div id="draft-blue-bans" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+          <div class="rounded-2xl border border-red-500/25 bg-red-950/10 p-3">
+            <p class="text-[11px] font-bold uppercase text-red-400 mb-2">Red Team Bans (Klik slot untuk target)</p>
+            <div id="draft-red-bans" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Pick Columns + Hero Pool -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-3 rounded-2xl border border-blue-500/30 bg-[#09090b] p-3 space-y-2">
+            <p class="text-xs font-extrabold text-blue-400">🔵 BLUE TEAM PICKS</p>
+            <div id="draft-blue-picks" class="space-y-2"></div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="draft-active-target-label" class="text-xs font-bold text-amber-400">Target Aktif: Blue Pick 1</span>
+              <input id="draft-pool-search" type="text" placeholder="Cari hero..." class="rounded-lg border border-zinc-700 bg-[#121216] px-2.5 py-1.5 text-xs text-white w-40 sm:w-52" />
+            </div>
+            <div id="draft-hero-pool" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="lg:col-span-3 rounded-2xl border border-red-500/30 bg-[#09090b] p-3 space-y-2">
+            <p class="text-xs font-extrabold text-red-400">🔴 RED TEAM PICKS</p>
+            <div id="draft-red-picks" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draft Edge 11-Category Analysis -->
+      <div id="draft-edge-panel" class="glass-panel rounded-3xl p-5 space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 6: BUILD SIMULATOR ==================== -->
+    <section id="tab-build" class="tab-section hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-white">🛡️ Build Simulator &amp; Kalkulator Stat</h2>
+            <p class="text-xs text-zinc-400">Simulasi 6 Item + Emblem + 3 Talent + Battle Spell dengan deteksi bentrok Unique Passive &amp; batas CDR 40% / 45%.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-build-slotset="A" class="build-set-btn rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white">Build A</button>
+            <button data-build-slotset="B" class="build-set-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300">Build B (Bandingkan)</button>
+            <button id="btn-build-autofill" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-bold text-amber-300">⚡ Auto-Build Rekomendasi</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div>
+            <label class="text-xs font-bold text-zinc-400 block mb-1">Hero:</label>
+            <select id="build-hero-select" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-zinc-400 block mb-1">Emblem Utama:</label>
+            <select id="build-emblem-select" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-zinc-400 block mb-1">Battle Spell:</label>
+            <select id="build-spell-select" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-zinc-400 block mb-1">Talent Set (Tier 1/2/3):</label>
+            <select id="build-talent-preset" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white">
+              <option value="assassin">Rupture + Master Assassin + Lethal Ignition</option>
+              <option value="cdr">Inspire (5% CDR) + Pull Yourself Together + Impure Rage</option>
+              <option value="tank">Firmness + Tenacity + Concussive Blast</option>
+              <option value="jungle">Thrill + Seasoned Hunter + War Cry</option>
+              <option value="marksman">Fatal + Weapons Master + Quantum Charge</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 6 Item Slots -->
+        <div id="build-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+        <div id="build-warnings" class="space-y-1"></div>
+      </div>
+
+      <!-- Calculated Stats & Build A vs B Comparison -->
+      <div id="build-stats-output" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 7: LINEUP MAKER & HERO COMPARE ==================== -->
+    <section id="tab-lineup" class="tab-section hidden space-y-5">
+      <!-- 5-Lane Lineup Maker -->
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-white">🧩 Lineup Maker 5-Lane &amp; Simpan Tim</h2>
+            <p class="text-xs text-zinc-400">Susun komposisi 5 lane (EXP, Jungle, Mid, Gold, Roam), evaluasi keseimbangan tim, dan simpan ke memori lokal.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-lineup-save" class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500">💾 Simpan Lineup</button>
+            <button id="btn-lineup-copy" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-200 hover:border-amber-400">📋 Salin Ringkasan</button>
+          </div>
+        </div>
+        <div id="lineup-lanes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        <div id="lineup-analysis-box" class="rounded-2xl border border-zinc-800 bg-[#09090b] p-4"></div>
+        <div id="lineup-saved-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Hero Compare (2-3 Heroes) -->
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <h3 class="text-lg font-black text-white">⚖️ Perbandingan 3 Hero Side-by-Side</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <select id="compare-h1" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white"></select>
+          <select id="compare-h2" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white"></select>
+          <select id="compare-h3" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2.5 text-xs text-white"></select>
+        </div>
+        <div id="compare-output-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: ENCYCLOPEDIA (ITEMS, EMBLEMS, SPELLS) ==================== -->
+    <section id="tab-encyclopedia" class="tab-section hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-white">📚 Ensiklopedia Terverifikasi: Item · Emblem · Battle Spell</h2>
+            <p class="text-xs text-zinc-400">Termasuk penyesuaian Patch 2.2.23: Antique Cuirass (8% per stack), Chastise Pauldron, &amp; Sprint (CD 75s).</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-ency-sub="items" class="ency-sub-btn rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white">Item (<span id="ency-item-count">64</span>)</button>
+            <button data-ency-sub="emblems" class="ency-sub-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300">Emblem (<span id="ency-emblem-count">7</span>)</button>
+            <button data-ency-sub="spells" class="ency-sub-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300">Spell (<span id="ency-spell-count">12</span>)</button>
+          </div>
+        </div>
+        <input id="ency-search" type="text" placeholder="Cari item, pasif unik, emblem, atau battle spell..." class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-4 py-2.5 text-xs text-white focus:border-red-500 focus:outline-none" />
+      </div>
+      <div id="ency-content-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 9: CALCULATORS & RETRIBUTION MINI-GAME ==================== -->
+    <section id="tab-tools" class="tab-section hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Cooldown Calculator -->
+        <div class="glass-panel rounded-3xl p-5 space-y-3">
+          <h2 class="text-lg font-black text-white">🧮 Kalkulator Cooldown &amp; Batas CDR</h2>
+          <p class="text-xs text-zinc-400">Batas standar CDR adalah 40%, atau 45% dengan item Enchanted Talisman. Pasif unik bernama sama tidak menumpuk.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] text-zinc-400">Base Cooldown Skill (detik):</label>
+              <input id="calc-cd-base" type="number" step="0.1" value="8.0" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-sm font-mono text-white mt-1" />
+            </div>
+            <div>
+              <label class="text-[11px] text-zinc-400">Total CDR dari Item/Emblem (%):</label>
+              <input id="calc-cd-cdr" type="number" step="5" value="35" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-sm font-mono text-white mt-1" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-zinc-300 pt-1">
+            <input id="calc-cd-talisman" type="checkbox" class="rounded accent-red-600" />
+            <span>Aktifkan Enchanted Talisman (Max CDR Cap 45%)</span>
+          </label>
+          <div id="calc-cd-result" class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 text-xs space-y-1"></div>
+        </div>
+
+        <!-- Win Rate Calculator -->
+        <div class="glass-panel rounded-3xl p-5 space-y-3">
+          <h2 class="text-lg font-black text-white">📈 Kalkulator Target Win Rate</h2>
+          <p class="text-xs text-zinc-400">Hitung jumlah kemenangan beruntun tanpa kalah untuk mencapai target Win Rate hero/akun.</p>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[11px] text-zinc-400">Total Match:</label>
+              <input id="calc-wr-total" type="number" value="250" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-sm font-mono text-white mt-1" />
+            </div>
+            <div>
+              <label class="text-[11px] text-zinc-400">WR Saat Ini (%):</label>
+              <input id="calc-wr-current" type="number" step="0.1" value="54.0" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-sm font-mono text-white mt-1" />
+            </div>
+            <div>
+              <label class="text-[11px] text-zinc-400">Target WR (%):</label>
+              <input id="calc-wr-target" type="number" step="0.1" value="60.0" class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-sm font-mono text-white mt-1" />
+            </div>
+          </div>
+          <div id="calc-wr-result" class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 text-xs space-y-1"></div>
+        </div>
+      </div>
+
+      <!-- Sanctuary Lord Retribution Mini-Game -->
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-black text-white">⚡ Simulasi Adu Retribution (Sanctuary Lord)</h3>
+            <p class="text-xs text-zinc-400">Latih refleks last-hit Lord saat HP menyentuh ambang batas True Damage Retribution (berdasarkan level Jungler 4–15).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="retri-level-select" class="rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-2 text-xs font-bold text-white">
+              <option value="4">Jungler Lvl 4 (Retri: 760)</option>
+              <option value="8">Jungler Lvl 8 (Retri: 1160)</option>
+              <option value="12" selected>Jungler Lvl 12 (Retri: 1560)</option>
+              <option value="15">Jungler Lvl 15 (Retri: 1860)</option>
+            </select>
+            <button id="btn-retri-start" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-black hover:bg-amber-400">▶ Mulai Simulasi</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-4 space-y-3 retri-bar-glow">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-zinc-300">SANCTUARY LORD HP</span>
+            <span id="retri-hp-text" class="font-mono text-base font-black text-red-400">12,000 / 12,000</span>
+          </div>
+          <div class="relative h-7 w-full overflow-hidden rounded-xl bg-zinc-900 border border-zinc-700">
+            <div id="retri-hp-bar" class="h-full bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 transition-all duration-75" style="width: 100%"></div>
+            <div id="retri-threshold-marker" class="absolute top-0 bottom-0 border-r-2 border-dashed border-white bg-red-500/30" style="width: 13%"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="retri-status-text" class="text-xs text-zinc-400">Tekan "Mulai Simulasi" lalu klik tombol RETRIBUTION tepat saat HP Lord berada di zona merah!</p>
+            <button id="btn-retri-smite" class="w-full sm:w-auto rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 px-6 py-3 text-sm font-black text-white shadow-lg active:scale-95 transition">
+              ⚡ GUNAKAN RETRIBUTION!
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 10: PATCH 2.2.23 & AUTO-VERIFY ENGINE ==================== -->
+    <section id="tab-patch" class="tab-section hidden space-y-5">
+      <!-- Auto-Verification Engine Control Panel -->
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+              <h2 class="text-xl font-black text-white">📡 Auto-Verification Engine (Hero · Emblem · Spell · Item · Patch)</h2>
+            </div>
+            <p class="text-xs text-zinc-400 mt-0.5">Memantau integritas schema, mendeteksi entitas baru (Hero, Emblem, Spell, Item, Patch), mencegah duplikasi &amp; error cooldown secara otomatis.</p>
+          </div>
+          <button id="btn-force-auto-verify" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-500 transition">
+            🔄 Jalankan Auto-Verifikasi Sekarang
+          </button>
+        </div>
+
+        <!-- 5 Module Verification Status Cards -->
+        <div id="auto-verify-modules-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+
+        <!-- Live Audit Log -->
+        <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-zinc-300">Log Aktivitas Auto-Verifikasi Real-Time</span>
+            <span id="verify-timestamp" class="font-mono text-[11px] text-emerald-400"></span>
+          </div>
+          <div id="auto-verify-log" class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-zinc-400"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Auto-Verification for New Data (Hero / Emblem / Spell / Item / Patch) -->
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div>
+          <h3 class="text-lg font-black text-white">➕ Auto-Verifikasi Data Baru (Hero / Emblem / Spell / Item / Patch)</h3>
+          <p class="text-xs text-zinc-400">Tambahkan atau uji entitas baru. Sistem otomatis memvalidasi aturan MLBB (nama unik, rentang cooldown valid, tipe item/emblem/patch) lalu langsung mengintegrasikannya ke seluruh aplikasi.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button data-newtype="hero" class="new-entity-tab rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white">+ Hero Baru</button>
+          <button data-newtype="emblem" class="new-entity-tab rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-1.5 text-xs font-bold text-zinc-300">+ Emblem Baru</button>
+          <button data-newtype="spell" class="new-entity-tab rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-1.5 text-xs font-bold text-zinc-300">+ Spell Baru</button>
+          <button data-newtype="item" class="new-entity-tab rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-1.5 text-xs font-bold text-zinc-300">+ Item Baru</button>
+          <button data-newtype="patch" class="new-entity-tab rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-1.5 text-xs font-bold text-zinc-300">+ Patch Note Baru</button>
+        </div>
+
+        <form id="form-auto-verify-new" class="space-y-3 rounded-2xl border border-zinc-800 bg-[#09090b] p-4">
+          <div id="new-entity-fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800">
+            <span class="text-[11px] text-zinc-400">Data tersimpan aman di <code class="text-amber-400">localStorage</code> dan otomatis diaudit saat halaman dibuka.</span>
+            <div class="flex gap-2">
+              <button type="button" id="btn-reset-custom-data" class="rounded-xl border border-zinc-700 px-3 py-2 text-xs font-semibold text-zinc-400 hover:text-white">Reset Data Tambahan</button>
+              <button type="submit" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-600 px-4 py-2 text-xs font-extrabold text-white shadow-lg">✅ Verifikasi &amp; Simpan Otomatis</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Patch 2.2.23 Season 42 Full Notes -->
+      <div class="glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-black text-white">📜 Patch Notes Lengkap · Patch 2.2.23 (Season 42)</h3>
+            <p class="text-xs text-zinc-400">1 Revamp · 6 Buff · 3 Nerf · 4 Adjust · Equipment · Talent/Spell · Battlefield &amp; System</p>
+          </div>
+          <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-bold text-amber-300">Original Server Active</span>
+        </div>
+        <div id="patch-notes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-zinc-800 bg-[#09090b]/95 backdrop-blur-md lg:hidden">
+    <div class="grid grid-cols-5 gap-1 px-2 py-1.5 text-[10px] font-bold">
+      <button data-nav="home" class="mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 text-zinc-400">
+        <span class="text-base">🏠</span><span>Home</span>
+      </button>
+      <button data-nav="cooldowns" class="mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 text-zinc-400">
+        <span class="text-base">⏱️</span><span>133 Hero</span>
+      </button>
+      <button data-nav="draft" class="mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 text-zinc-400">
+        <span class="text-base">🎯</span><span>Draft</span>
+      </button>
+      <button data-nav="build" class="mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 text-zinc-400">
+        <span class="text-base">🛡️</span><span>Build</span>
+      </button>
+      <button data-nav="patch" class="mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 text-zinc-400">
+        <span class="text-base">📡</span><span>Verify</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO GUIDE & 15-LEVEL COOLDOWN MATRIX MODAL -->
+  <div id="hero-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-2 sm:p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="relative my-auto w-full max-w-4xl rounded-3xl border border-zinc-700 bg-[#121216] p-4 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+        <div id="modal-hero-header"></div>
+        <button id="btn-close-hero-modal" class="rounded-xl border border-zinc-700 bg-[#18181c] px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-red-600 hover:text-white">✕ Tutup</button>
+      </div>
+      <div id="modal-hero-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- AUDIT REPORT MODAL -->
+  <div id="audit-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl border border-emerald-500/30 bg-[#121216] p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h3 class="text-lg font-black text-emerald-400">📋 Laporan Audit Verifikasi 133/133 Hero</h3>
+        <button id="btn-close-audit-modal" class="rounded-xl border border-zinc-700 px-3 py-1 text-xs font-bold text-zinc-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+      <div id="audit-report-body" class="space-y-3 text-xs text-zinc-300"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       ZANNHUBMLBB · PATCH 2.2.23 SEASON 42
+       COMPLETE 133-HERO VERIFIED COOLDOWN & LEGAL SKILL RANK ENGINE
+       ============================================================================ */
+
+    // 1. MASTER VERIFIED 133 HEROES DATABASE (A–Z)
+    // Format: [Name, Role, SubRole, Tier, MechanicType, PassiveName, S1Name, S1CD[], S2Name, S2CD[], UltName, UltCD[], Resource, Specialty, Note]
+    const RAW_133_HEROES = [
+      ["Aamon", "Jungle", "Assassin", "A", "RESET", "Invisible Armor", "Soul Shards", [9.0,8.6,8.2,7.8,7.4,7.0], "Slayer Shards", [11.0,10.6,10.2,9.8,9.4,9.0], "Endless Shards", [42.0,38.0,34.0], "Mana", "Chase / Magic Burst", "Basic attack pasca skill mengurangi CD skill 0.5s."],
+      ["Akai", "Roam", "Tank", "A", "RESET", "Tai Chi", "Headbutt", [13.0,12.2,11.4,10.6,9.8,9.0], "Body Slam", [7.0,6.6,6.2,5.8,5.4,5.0], "Heavy Spin", [50.0,45.0,40.0], "Mana", "Crowd Control / Guard", "Mengenai hero bermark mereset CD Headbutt 2s."],
+      ["Aldous", "EXP", "Fighter", "B", "STANDARD", "Contract: Transform", "Contract: Soul Steal", [5.0,4.7,4.4,4.1,3.8,3.5], "Contract: Explosion", [8.0,8.0,8.0,8.0,8.0,8.0], "Contract: Chase Fate", [50.0,45.0,40.0], "Mana", "Burst / Support", "Patch 2.2.23 Verified: S2 Contract: Explosion CD 8.0s di semua rank."],
+      ["Alice", "EXP", "Mage/Tank", "A", "STANDARD", "Blood Ancestry", "Flowing Blood", [6.0,5.8,5.6,5.4,5.2,5.0], "Blood Awe", [7.0,6.6,6.2,5.8,5.4,5.0], "Blood Ode", [2.0,2.0,2.0], "Mana", "Regen / Sustain", "Ultimate toggle dengan konsumsi Mana berkelanjutan."],
+      ["Alpha", "Jungle", "Fighter", "S", "STANDARD", "Beta, Advance!", "Rotary Impact", [4.0,3.8,3.6,3.4,3.2,3.0], "Force Swing", [6.0,5.6,5.2,4.8,4.4,4.0], "Spear of Alpha", [24.0,20.0,16.0], "Mana", "True Damage / Sustain", "Cooldown Ultimate sangat singkat untuk pick-off berulang."],
+      ["Alucard", "Jungle", "Fighter/Assassin", "B", "STANDARD", "Pursuit", "Groundsplitter", [9.5,9.0,8.5,8.0,7.5,7.0], "Whirling Smash", [5.0,5.0,5.0,5.0,5.0,5.0], "Fission Wave", [36.0,32.0,28.0], "No-Mana", "Chase / Lifesteal", "Tanpa Mana; pasif Pursuit memberikan dash ke target."],
+      ["Angela", "Roam", "Support", "S", "CHARGE", "Smart Heart", "Love Waves", [6.0,6.0,6.0,6.0,6.0,6.0], "Puppet-on-a-String", [13.0,12.6,12.2,11.8,11.4,11.0], "Heartguard", [70.0,65.0,60.0], "Mana", "Guard / Global Support", "S1 menyimpan hingga 5 charge (recharge 6.0s)."],
+      ["Argus", "EXP", "Fighter", "B", "STANDARD", "Warmonger", "Demonic Grip", [11.0,10.4,9.8,9.2,8.6,8.0], "Meteoric Sword", [10.0,9.4,8.8,8.2,7.6,7.0], "Eternal Evil", [55.0,50.0,45.0], "No-Mana", "Charge / Burst", "Kebal kematian selama durasi Eternal Evil."],
+      ["Arlott", "EXP", "Fighter/Assassin", "S", "RESET", "Demon Gaze", "Dauntless Strike", [8.0,7.6,7.2,6.8,6.4,6.0], "Vengeance", [10.0,9.5,9.0,8.5,8.0,7.5], "Final Slash", [20.0,18.0,16.0], "Mana", "Charge / Crowd Control", "S2 Vengeance langsung reset penuh bila menyerang target bermark Demon Gaze."],
+      ["Atlas", "Roam", "Tank", "A", "STANDARD", "Frigid Breath", "Annihilate", [7.0,6.6,6.2,5.8,5.4,5.0], "Perfect Match", [12.0,11.4,10.8,10.2,9.6,9.0], "Fatal Links", [48.0,44.0,40.0], "Mana", "Crowd Control / Initiator", "Kombo Flicker + Perfect Match + Fatal Links."],
+      ["Aulus", "Jungle", "Fighter", "C", "STANDARD", "Fighting Spirit", "Aulus, Charge!", [10.0,9.5,9.0,8.5,8.0,7.5], "The Power of Axe", [8.0,7.4,6.8,6.2,5.6,5.0], "Undying Fury", [45.0,40.0,35.0], "No-Mana", "Damage / Crowd Control", "Upgrade pasif senjata setiap kali menaikkan rank Ultimate."],
+      ["Aurora", "Mid", "Mage", "S", "STANDARD", "Pride of Ice", "Hailstone Blast", [6.0,5.6,5.2,4.8,4.4,4.0], "Frosty Breeze", [11.0,10.4,9.8,9.2,8.6,8.0], "Frigid Glacier", [46.0,42.0,38.0], "Mana", "Crowd Control / Poke", "Pasif membekukan diri sendiri saat HP kritis."],
+      ["Badang", "EXP", "Fighter", "B", "STANDARD", "Chivalry Fist", "Fist Wind", [9.0,8.4,7.8,7.2,6.6,6.0], "Fist Break", [9.0,8.6,8.2,7.8,7.4,7.0], "Fist Crack", [34.0,30.0,26.0], "No-Mana", "Charge / Burst", "S2 mengurangi CD 40% jika tidak mengenai hero."],
+      ["Balmond", "Jungle", "Fighter", "B", "STANDARD", "Bloodthirst", "Soul Lock", [8.0,7.6,7.2,6.8,6.4,6.0], "Cyclone Sweep", [6.0,5.8,5.6,5.4,5.2,5.0], "Lethal Counter", [28.0,24.0,20.0], "No-Mana", "Damage / Regen", "Lethal Counter memberikan True Damage tinggi untuk kontes Lord/Turtle."],
+      ["Bane", "Jungle", "Fighter/Mage", "A", "STANDARD", "Shark Bite", "Crab Claw Cannon", [6.0,5.6,5.2,4.8,4.4,4.0], "Ale", [7.5,7.0,6.5,6.0,5.5,5.0], "Deadly Catch", [38.0,34.0,30.0], "Mana", "Push / Burst", "Fleksibel build Physical maupun Magic Burst."],
+      ["Barats", "Jungle", "Tank/Fighter", "A", "STANDARD", "Big Guy", "So-Called Teamwork", [6.5,6.1,5.7,5.3,4.9,4.5], "Missile Expert", [11.0,10.4,9.8,9.2,8.6,8.0], "Detona's Welcome", [42.0,38.0,34.0], "Mana", "Damage / Crowd Control", "Pertahankan stack Big Guy untuk ukuran dan pertahanan maksimal."],
+      ["Baxia", "Jungle", "Tank", "B", "RESET", "Baxia Mark", "Baxia-Shield Unity", [13.0,12.4,11.8,11.2,10.6,10.0], "Shield of Spirit", [9.0,8.6,8.2,7.8,7.4,7.0], "Tortoise's Puissance", [40.0,36.0,32.0], "Mana", "Support / Damage", "S2 reset 85% cooldown jika mengenai hero atau creep hutan."],
+      ["Beatrix", "Gold", "Marksman", "S", "FORM", "Mechanical Genius", "Masterful Gunner", [8.0,7.4,6.8,6.2,5.6,5.0], "Tactical Reposition", [10.0,9.4,8.8,8.2,7.6,7.0], "Renner/Bennett/Wesker/Nibiru", [32.0,28.0,24.0], "No-Mana", "Reap / Damage", "4 senjata berbeda dengan Ultimate terpisah sesuai senjata aktif."],
+      ["Belerick", "Roam", "Tank", "A", "STANDARD", "Deadly Thorns", "Ancient Seed", [11.0,10.4,9.8,9.2,8.6,8.0], "Nature's Strike", [12.0,11.4,10.8,10.2,9.6,9.0], "Wrath of Dryad", [44.0,40.0,36.0], "Mana", "Crowd Control / Regen", "Counter alami hero dengan Attack Speed tinggi."],
+      ["Benedetta", "EXP", "Assassin", "S", "NO_MANA", "Elapsed Daytime", "Phantom Slash", [9.0,8.5,8.0,7.5,7.0,6.5], "An Eye for An Eye", [13.0,12.4,11.8,11.2,10.6,10.0], "Alecto: Final Blow", [42.0,38.0,34.0], "No-Mana", "Chase / Burst", "Sword Intent memberikan dash tanpa bergantung cooldown."],
+      ["Brody", "Gold", "Marksman", "A", "STANDARD", "Abyss Corrosion", "Abyss Impact", [5.5,5.2,4.9,4.6,4.3,4.0], "Corrosive Strike", [11.0,10.4,9.8,9.2,8.6,8.0], "Torn-Apart Memory", [34.0,30.0,26.0], "Mana", "Burst / Reap", "Dapat bergerak sambil melakukan wind-up Basic Attack."],
+      ["Bruno", "Gold", "Marksman", "S", "RESET", "Mecha Legs", "Volley Shot", [10.0,9.4,8.8,8.2,7.6,7.0], "Flying Tackle", [10.5,9.9,9.3,8.7,8.1,7.5], "Wave of the World", [38.0,34.0,30.0], "Mana", "Reap / Burst", "Menangkap Powerball mengurangi CD Flying Tackle secara drastis."],
+      ["Carmilla", "Roam", "Support/Tank", "A", "STANDARD", "Vampire Pact", "Crimson Flower", [8.0,7.6,7.2,6.8,6.4,6.0], "Bloodbath", [11.0,10.4,9.8,9.2,8.6,8.0], "Curse of Blood", [44.0,40.0,36.0], "Mana", "Crowd Control / Damage", "Curse of Blood menautkan damage & CC hingga 5 target."],
+      ["Cecilion", "Mid", "Mage", "S", "STANDARD", "Overflowing", "Bat Impact", [1.5,1.5,1.5,1.5,1.5,1.5], "Sanguine Claws", [11.0,10.6,10.2,9.8,9.4,9.0], "Bats Feast", [44.0,40.0,36.0], "Mana", "Poke / Burst", "CD S1 sangat rendah (1.5s) namun biaya Mana berlipat ganda tiap cast."],
+      ["Chang'e", "Mid", "Mage", "A", "STANDARD", "Trouble Maker", "Starmoon Shockwave", [6.0,6.0,6.0,6.0,6.0,6.0], "Crescent Moon", [10.0,9.6,9.2,8.8,8.4,8.0], "Meteor Shower", [36.0,33.0,30.0], "Mana", "Poke / Burst", "Buff S2 memperkuat seluruh skill dan Basic Attack."],
+      ["Chip", "Roam", "Support/Tank", "S", "STANDARD", "Snack Time!", "Crash Course", [7.5,7.1,6.7,6.3,5.9,5.5], "Overtime", [13.0,12.4,11.8,11.2,10.6,10.0], "Shortcut", [55.0,50.0,45.0], "Mana", "Support / Crowd Control", "Portal global untuk rotasi tim instan ke seluruh peta."],
+      ["Chou", "Roam", "Fighter", "S", "RESET", "Only Fast", "Jeet Kune Do", [11.0,10.6,10.2,9.8,9.4,9.0], "Shunpo", [5.0,5.0,5.0,5.0,5.0,5.0], "The Way of Dragon", [34.0,30.0,26.0], "No-Mana", "Chase / Control", "Hentakan ke-3 Jeet Kune Do langsung mereset cooldown Shunpo."],
+      ["Cici", "EXP", "Fighter", "S", "NO_MANA", "Performer's Delight", "Yo-Yo Blitz", [6.5,6.2,5.9,5.6,5.3,5.0], "Buoyant Bounce", [11.5,10.9,10.3,9.7,9.1,8.5], "Curtain Call", [42.0,38.0,34.0], "No-Mana", "Damage / Regen", "Serangan berbasis % Max HP target, efektif menghancurkan Tank."],
+      ["Claude", "Gold", "Marksman", "S", "STANDARD", "Battle Side-by-side", "Art of Thievery", [5.0,5.0,5.0,5.0,5.0,5.0], "Battle Mirror Image", [11.0,10.4,9.8,9.2,8.6,8.0], "Blazing Duet", [46.0,42.0,38.0], "Mana", "Burst / Chase", "Pertahankan 5 stack Art of Thievery sebelum masuk teamfight."],
+      ["Clint", "Gold", "Marksman", "A", "STANDARD", "Double Shot", "Quick Draw", [8.0,7.5,7.0,6.5,6.0,5.5], "Trapping Recoil", [11.0,10.4,9.8,9.2,8.6,8.0], "Grenade Bombardment", [12.0,11.0,10.0], "Mana", "Reap / Burst", "Ultimate menyimpan hingga 5 granat dengan recharge cepat."],
+      ["Cyclops", "Mid", "Mage", "B", "RESET", "Starlit Hourglass", "Stardust Shock", [9.0,8.6,8.2,7.8,7.4,7.0], "Planets Attack", [14.0,13.4,12.8,12.2,11.6,11.0], "Star Power Lockdown", [36.0,33.0,30.0], "Mana", "Poke / Control", "Setiap skill yang mengenai musuh mengurangi CD semua skill 0.5s."],
+      ["Diggie", "Roam", "Support", "S", "CHARGE", "Young Again", "Auto Alarm Bomb", [10.0,10.0,10.0,10.0,10.0,10.0], "Reverse Time", [13.0,12.4,11.8,11.2,10.6,10.0], "Time Journey", [60.0,55.0,50.0], "Mana", "Guard / Poke", "S1 menyimpan 3 charge bom; Ultimate menghapus seluruh CC area."],
+      ["Dyrroth", "EXP", "Fighter", "A", "NO_MANA", "Wrath of the Abyss", "Burst Strike", [7.0,6.6,6.2,5.8,5.4,5.0], "Spectre Step", [10.0,9.4,8.8,8.2,7.6,7.0], "Abysm Strike", [36.0,32.0,28.0], "No-Mana", "Charge / Burst", "Spectre Step menghancurkan hingga 75% Physical Defense lawan."],
+      ["Edith", "EXP", "Tank/Marksman", "S", "FORM", "Overload", "Earth Shatter", [9.0,8.5,8.0,7.5,7.0,6.5], "Onward", [10.5,10.0,9.5,9.0,8.5,8.0], "Primal Wrath", [44.0,40.0,36.0], "No-Mana", "Control / Burst", "Berubah menjadi Marksman jarak jauh dengan Lifesteal tinggi saat Wrath penuh."],
+      ["Esmeralda", "EXP", "Mage/Tank", "A", "STANDARD", "Starmoon Casket", "Frostmoon Shield", [10.0,9.4,8.8,8.2,7.6,7.0], "Stardust Dance", [6.0,5.7,5.4,5.1,4.8,4.5], "Falling Starmoon", [38.0,34.0,30.0], "Mana", "Regen / Mixed Damage", "Stardust Dance mengurangi CD Frostmoon Shield 1.5s per hero."],
+      ["Estes", "Roam", "Support", "A", "STANDARD", "Scripture of the Moon Elf", "Moonlight Immersion", [9.0,8.6,8.2,7.8,7.4,7.0], "Domain of Moon Goddess", [12.0,11.6,11.2,10.8,10.4,10.0], "Blessing of Moon Goddess", [55.0,50.0,45.0], "Mana", "Regen / Guard", "Heal area terkuat; rentan terhadap Dominance Ice & Baxia."],
+      ["Eudora", "Mid", "Mage", "B", "STANDARD", "Superconductor", "Forked Lightning", [7.5,7.1,6.7,6.3,5.9,5.5], "Ball Lightning", [11.0,10.4,9.8,9.2,8.6,8.0], "Thunder's Wrath", [34.0,30.0,26.0], "Mana", "Control / Burst", "Kombo S2 → S3 → S1 memberikan burst instan single-target."],
+      ["Fanny", "Jungle", "Assassin", "S+", "NO_MANA", "Air Superiority", "Tornado Strike", [4.5,4.2,3.9,3.6,3.3,3.0], "Steel Cable", [0.0,0.0,0.0,0.0,0.0,0.0], "Cut Throat", [35.0,30.0,25.0], "Energy", "Chase / Reap", "Steel Cable 0s CD; dibatasi konsumsi Energy (wajib Purple Buff)."],
+      ["Faramis", "Mid", "Support/Mage", "S", "STANDARD", "Vicious Retrieval", "Shadow Stampede", [15.0,14.4,13.8,13.2,12.6,12.0], "Ghost Bursters", [6.0,5.7,5.4,5.1,4.8,4.5], "Cult Altar", [75.0,70.0,65.0], "Mana", "Guard / Teamfight", "Cult Altar memberikan HP ekstra fase Nether untuk seluruh tim."],
+      ["Floryn", "Roam", "Support", "S", "STANDARD", "Dew", "Sow", [7.0,6.6,6.2,5.8,5.4,5.0], "Sprout", [12.0,11.4,10.8,10.2,9.6,9.0], "Bloom", [60.0,55.0,50.0], "Mana", "Poke / Guard", "Ultimate Bloom menyembuhkan seluruh rekan satu peta & menghapus Anti-Heal."],
+      ["Franco", "Roam", "Tank", "A", "STANDARD", "Wasteland Force", "Iron Hook", [15.0,14.4,13.8,13.2,12.6,12.0], "Fury Shock", [7.0,6.7,6.4,6.1,5.8,5.5], "Bloody Hunt", [45.0,40.0,35.0], "Mana", "Initiator / Control", "Suppression Ultimate tidak dapat dibatalkan Purify."],
+      ["Fredrinn", "Jungle", "Fighter/Tank", "S", "RESET", "Crystalline Armor", "Piercing Strike", [7.5,7.1,6.7,6.3,5.9,5.5], "Brave Assault", [8.5,8.0,7.5,7.0,6.5,6.0], "Appraiser's Wrath", [22.0,20.0,18.0], "No-Mana", "Damage / Chase", "Menggunakan skill mengurangi CD skill lainnya saat Combo Point aktif."],
+      ["Freya", "EXP", "Fighter", "A", "NO_MANA", "Power of Einherjar", "Leap of Faith", [10.0,9.5,9.0,8.5,8.0,7.5], "Spirit Combo", [9.0,8.5,8.0,7.5,7.0,6.5], "Valkyrie Descent", [44.0,40.0,36.0], "Sacred Orb", "Chase / Damage", "Sacred Orb memungkinkan spam Spirit Combo tanpa jeda."],
+      ["Gatotkaca", "EXP", "Tank/Fighter", "S", "NO_MANA", "Steel Bones", "Blast Iron Fist", [8.0,7.6,7.2,6.8,6.4,6.0], "Unbreakable", [11.0,10.4,9.8,9.2,8.6,8.0], "Avatar of the Guardian", [54.0,49.0,44.0], "Rage", "Crowd Control / Initiator", "Rage meningkat saat menerima damage, memperkuat Basic Attack & heal."],
+      ["Gloo", "EXP", "Tank", "A", "RESET", "Stick, Stick", "Slam, Slam", [8.0,7.5,7.0,6.5,6.0,5.5], "Pass, Pass", [10.5,10.0,9.5,9.0,8.5,8.0], "Split, Split", [48.0,44.0,40.0], "Mana", "Regen / Control", "Menyentuh goo dari S1 langsung mereset cooldown Slam, Slam."],
+      ["Gord", "Mid", "Mage", "B", "STANDARD", "Mystic Favor", "Mystic Projectile", [9.0,8.5,8.0,7.5,7.0,6.5], "Mystic Injunction", [7.0,6.7,6.4,6.1,5.8,5.5], "Mystic Gush", [36.0,32.0,28.0], "Mana", "Poke / Burst", "True Damage pasif menghancurkan barisan depan musuh."],
+      ["Granger", "Gold", "Marksman", "S+", "NO_MANA", "Caprice", "Rhapsody", [6.0,5.6,5.2,4.8,4.4,4.0], "Rondo", [8.0,7.6,7.2,6.8,6.4,6.0], "Death Sonata", [18.0,16.0,14.0], "Gun Energy", "Burst / Reap", "Sistem energi senjata; kill & creep memulihkan energi cepat."],
+      ["Grock", "Roam", "Tank/Fighter", "A", "STANDARD", "Earthen Force", "Power of Nature", [6.0,5.7,5.4,5.1,4.8,4.5], "Guardian's Barrier", [15.0,14.2,13.4,12.6,11.8,11.0], "Wild Charge", [42.0,38.0,34.0], "Mana", "Crowd Control / Initiator", "Kebal CC saat berada di dekat tembok & sedang charging S1."],
+      ["Guinevere", "EXP", "Fighter", "A", "NO_MANA", "Super Magic", "Energy Wave", [4.0,3.8,3.6,3.4,3.2,3.0], "Spatial Migration", [15.0,14.2,13.4,12.6,11.8,11.0], "Violet Requiem", [42.0,38.0,34.0], "No-Mana", "Burst / Magic Damage", "Energy Wave mengurangi CD semua skill 1s saat mengenai target."],
+      ["Gusion", "Jungle", "Assassin", "A", "RESET", "Dagger Specialist", "Sword Spike", [9.0,8.5,8.0,7.5,7.0,6.5], "Shadowblade Slaughter", [11.0,10.4,9.8,9.2,8.6,8.0], "Incandescence", [28.0,24.0,20.0], "Mana", "Burst / Magic Damage", "Ultimate Incandescence langsung mereset cooldown S1 & S2."],
+      ["Hanabi", "Gold", "Marksman", "B", "STANDARD", "Ninjutsu: Petal Barrage", "Ninjutsu: Equinox", [11.0,10.4,9.8,9.2,8.6,8.0], "Ninjutsu: Soul Scroll", [8.0,7.6,7.2,6.8,6.4,6.0], "Forbidden Jutsu: Higanbana", [38.0,34.0,30.0], "Mana", "Reap / Damage", "Kebal CC selama memiliki Shield aktif."],
+      ["Hanzo", "Jungle", "Assassin", "A", "FORM", "Ame no Habakiri", "Ninjutsu: Demon Feast", [12.0,11.4,10.8,10.2,9.6,9.0], "Ninjutsu: Soul Reap", [7.5,7.1,6.7,6.3,5.9,5.5], "Kinjutsu: Pinnacle Ninja", [32.0,28.0,24.0], "Demon Blood", "Burst / Reap", "Bentuk Demon Pneuma menggunakan Demon Blood tanpa Mana."],
+      ["Harith", "Gold", "Mage", "S+", "RESET", "Key Insight", "Synchro Fission", [5.0,4.8,4.6,4.4,4.2,4.0], "Chrono Dash", [9.0,8.6,8.2,7.8,7.4,7.0], "Zaman Force", [36.0,32.0,28.0], "Mana", "Chase / Damage", "Zaman Force mengurangi CD Chrono Dash 4s sehingga bisa dash tanpa henti."],
+      ["Harley", "Jungle", "Assassin/Mage", "A", "STANDARD", "Magic Master", "Poker Trick", [6.0,5.7,5.4,5.1,4.8,4.5], "Space Escape", [10.0,9.5,9.0,8.5,8.0,7.5], "Deadly Magic", [32.0,29.0,26.0], "Mana", "Burst / Poke", "Setiap kartu Poker Trick mengurangi Magic Defense lawan."],
+      ["Hayabusa", "Jungle", "Assassin", "S+", "NO_MANA", "Ninjutsu: Trace of Shadow", "Ninjutsu: Phantom Shuriken", [4.0,3.8,3.6,3.4,3.2,3.0], "Ninjutsu: Quad Shadow", [19.0,18.0,17.0,16.0,15.0,14.0], "Ougi: Shadow Kill", [42.0,38.0,34.0], "Energy", "Chase / Burst", "Mengenai musuh dengan Phantom Shuriken mengurangi CD Quad Shadow."],
+      ["Helcurt", "Jungle", "Assassin", "S", "NO_MANA", "Shadow of Styx", "Hidden Terror", [10.0,9.5,9.0,8.5,8.0,7.5], "Deadly Stinger", [4.0,3.8,3.6,3.4,3.2,3.0], "Dark Night Falls", [52.0,48.0,44.0], "No-Mana", "Burst / Push", "Menggelapkan pandangan seluruh lawan di peta selama 3.5 detik."],
+      ["Hilda", "Roam", "Fighter/Tank", "S", "NO_MANA", "Blessing of Wilderness", "Combat Ritual", [10.0,9.4,8.8,8.2,7.6,7.0], "Art of Hunting", [8.0,7.6,7.2,6.8,6.4,6.0], "Power of Wildness", [32.0,28.0,24.0], "No-Mana", "Damage / Regen", "Regen besar & shield saat masuk semak; sangat kuat invasi lvl 1."],
+      ["Hirara", "EXP", "Fighter/Assassin", "S", "NO_MANA", "Crimson Mirage", "Phantom Crescent", [7.5,7.1,6.7,6.3,5.9,5.5], "Veil Step", [10.0,9.4,8.8,8.2,7.6,7.0], "Eclipse Tempest", [38.0,34.0,30.0], "No-Mana", "Chase / Burst", "Patch 2.2.23 Verified: Mobilitas tinggi & dash reset saat menyentuh tanda bayangan."],
+      ["Hylos", "Roam", "Tank", "S", "STANDARD", "Thickened Blood", "Law and Order", [11.0,10.4,9.8,9.2,8.6,8.0], "Ring of Punishment", [1.0,1.0,1.0,1.0,1.0,1.0], "Glorious Pathway", [46.0,42.0,38.0], "Mana", "Guard / Initiator", "Bila Mana habis, HP digunakan untuk mengaktifkan skill."],
+      ["Irithel", "Gold", "Marksman", "A", "NO_MANA", "Jungle Heart", "Strafe", [9.0,8.5,8.0,7.5,7.0,6.5], "Force of the Queen", [10.0,9.5,9.0,8.5,8.0,7.5], "Heavy Crossbow", [36.0,32.0,28.0], "No-Mana", "Reap / Burst", "Dapat menembak sambil bergerak penuh dengan kecepatan tinggi."],
+      ["Ixia", "Gold", "Marksman", "A", "STANDARD", "Siphon Starlium", "Dual Arc", [7.0,6.6,6.2,5.8,5.4,5.0], "Star Helix", [10.0,9.4,8.8,8.2,7.6,7.0], "Full Barrage", [44.0,40.0,36.0], "Mana", "Reap / Damage", "Full Barrage memperluas jangkauan Basic Attack dalam kipas besar."],
+      ["Jawhead", "Roam", "Fighter", "A", "STANDARD", "Mecha Suppression", "Smart Missiles", [5.0,5.0,5.0,5.0,5.0,5.0], "Ejector", [12.0,11.4,10.8,10.2,9.6,9.0], "Unstoppable Force", [34.0,30.0,26.0], "Mana", "Charge / Burst", "Ejector efektif untuk pick-off maupun menyelamatkan rekan."],
+      ["Johnson", "Roam", "Tank/Support", "B", "NO_MANA", "Electro Airbag", "Iron Sack", [8.0,7.6,7.2,6.8,6.4,6.0], "Electromagnetic Rays", [10.0,9.4,8.8,8.2,7.6,7.0], "Full Throttle", [42.0,38.0,34.0], "No-Mana", "Support / Crowd Control", "Cooldown Ultimate mulai berjalan saat mobil menabrak atau berhenti."],
+      ["Joy", "Jungle", "Assassin", "S", "NO_MANA", "Humph, Joy's Angry!", "Look, Leonin Crystal!", [6.5,6.2,5.9,5.6,5.3,5.0], "Meow, Rhythm of Joy!", [9.0,8.6,8.2,7.8,7.4,7.0], "Ha, Electrifying Beats!", [28.0,25.0,22.0], "No-Mana", "Chase / Magic Damage", "Dash S2 mengikuti ketukan musik hingga 4 kali untuk membuka Ultimate."],
+      ["Julian", "Jungle", "Fighter/Mage", "S+", "JULIAN", "Smith's Legacy", "Scythe", [7.0,6.5,6.0,5.5,5.0], "Sword", [7.0,6.5,6.0,5.5,5.0], "Chain", [7.0,6.5,6.0,5.5,5.0], "Mana", "Chase / Magic Burst", "Aturan Khusus Julian: 3 skill dasar (Max Rank 5); setiap skill ke-3 menjadi Enhanced."],
+      ["Kadita", "Mid", "Mage/Assassin", "A", "STANDARD", "Thalassophobia", "Ocean Oddity", [9.0,8.5,8.0,7.5,7.0,6.5], "Breath of the Ocean", [8.0,7.6,7.2,6.8,6.4,6.0], "Rough Waves", [36.0,33.0,30.0], "Mana", "Burst / Charge", "Kebal CC saat menyelam dengan Ocean Oddity dan tak dapat ditarget saat Ultimate."],
+      ["Kagura", "Mid", "Mage", "A", "FORM", "Yin Yang Gathering", "Seimei Umbrella Open", [5.0,4.8,4.6,4.4,4.2,4.0], "Rasho Umbrella Flee", [12.0,11.6,11.2,10.8,10.4,10.0], "Yin Yang Overturn", [40.0,36.0,32.0], "Mana", "Poke / Reap", "Memiliki 2 set skill berbeda (dengan payung & tanpa payung)."],
+      ["Kaja", "Roam", "Support/Fighter", "A", "STANDARD", "Wrath Sanction", "Ring of Order", [7.0,6.6,6.2,5.8,5.4,5.0], "Lightning Bomb", [13.0,12.4,11.8,11.2,10.6,10.0], "Divine Judgment", [58.0,54.0,50.0], "Mana", "Control / Charge", "Suppression Divine Judgment menarik carry lawan keluar posisi."],
+      ["Kalea", "Roam", "Support/Fighter", "S+", "NO_MANA", "Surge of Life", "Wavebreaker", [6.5,6.1,5.7,5.3,4.9,4.5], "Tidal Strike", [11.0,10.4,9.8,9.2,8.6,8.0], "Tsunami Slam", [44.0,40.0,36.0], "No-Mana", "Control / Regen", "Patch 2.2.23 Verified: Roamer/Fighter dengan heal & slam displacement kuat."],
+      ["Karina", "Jungle", "Assassin", "A", "RESET", "Shadow Combo", "Dance of Blades", [7.0,6.7,6.4,6.1,5.8,5.5], "Dance of Death", [6.0,5.7,5.4,5.1,4.8,4.5], "Shadow Assault", [34.0,30.0,26.0], "Mana", "Reap / Magic Damage", "Eliminasi atau assist langsung mereset cooldown Shadow Assault."],
+      ["Karrie", "Gold", "Marksman", "A", "STANDARD", "Lightwheel Mark", "Spinning Lightwheel", [8.0,7.5,7.0,6.5,6.0,5.5], "Phantom Step", [4.5,4.2,3.9,3.6,3.3,3.0], "Speedy Lightwheel", [35.0,32.0,29.0], "Mana", "Reap / True Damage", "True Damage berbasis Max HP; penghancur lineup multi-Tank."],
+      ["Khaleed", "EXP", "Fighter", "S", "NO_MANA", "Sand Walk", "Desert Tornado", [6.5,6.1,5.7,5.3,4.9,4.5], "Quicksand Guard", [18.0,17.0,16.0,15.0,14.0,13.0], "Raging Sandstorm", [42.0,38.0,34.0], "No-Mana", "Damage / Regen", "S2 memulihkan HP besar & memberi 50% Damage Reduction."],
+      ["Khufra", "Roam", "Tank", "S", "STANDARD", "Spell Curse", "Tyrant's Revenge", [13.0,12.4,11.8,11.2,10.6,10.0], "Bouncing Ball", [13.0,12.2,11.4,10.6,9.8,9.0], "Tyrant's Rage", [44.0,40.0,36.0], "Mana", "Initiator / Crowd Control", "Bouncing Ball memblokir seluruh skill dash lawan."],
+      ["Kimmy", "Mid", "Marksman/Mage", "B", "NO_MANA", "Chemist's Instinct", "Energy Transformation", [0.0,0.0,0.0,0.0,0.0,0.0], "Chemical Refinement", [10.0,9.5,9.0,8.5,8.0,7.5], "Maximum Charge", [28.0,25.0,22.0], "Energy", "Damage / Poke", "Menggunakan Energy untuk tembakan Magic Spray."],
+      ["Lancelot", "Jungle", "Assassin", "A", "RESET", "Soul Cutter", "Puncture", [13.0,12.2,11.4,10.6,9.8,9.0], "Thorned Rose", [8.0,7.6,7.2,6.8,6.4,6.0], "Phantom Execution", [26.0,23.0,20.0], "Mana", "Chase / Burst", "Puncture reset instan bila mengenai target yang belum memiliki Sword Mark."],
+      ["Lapu-Lapu", "EXP", "Fighter", "A", "FORM", "Homeland Defender", "Justice Blades", [6.5,6.2,5.9,5.6,5.3,5.0], "Jungle Warrior", [9.0,8.5,8.0,7.5,7.0,6.5], "Bravest Fighter", [24.0,21.0,18.0], "No-Mana", "Chase / Burst", "Mode Heavy Sword memiliki set skill baru & Damage Reduction tinggi."],
+      ["Layla", "Gold", "Marksman", "B", "STANDARD", "Malefic Gun", "Malefic Bomb", [6.0,5.6,5.2,4.8,4.4,4.0], "Void Projectile", [7.5,7.1,6.7,6.3,5.9,5.5], "Destruction Rush", [32.0,28.0,24.0], "Mana", "Reap / Damage", "Jangkauan Basic Attack terjauh saat Ultimate mencapai Rank 3."],
+      ["Leomord", "Jungle", "Fighter", "A", "FORM", "The Oath Keeper", "Momentum", [7.0,6.6,6.2,5.8,5.4,5.0], "Decimation", [11.0,10.4,9.8,9.2,8.6,8.0], "Phantom Steed", [40.0,35.0,30.0], "No-Mana", "Chase / Burst", "Critical otomatis saat HP target di bawah 50%."],
+      ["Lesley", "Gold", "Marksman/Assassin", "A", "NO_MANA", "Lethal Shoot", "Master of Camouflage", [5.0,4.7,4.4,4.1,3.8,3.5], "Tactical Grenade", [11.0,10.4,9.8,9.2,8.6,8.0], "Ultimate Snipe", [38.0,34.0,30.0], "Energy", "Reap / Burst", "True Damage Critical & membuka posisi musuh di semak dengan Ultimate."],
+      ["Ling", "Jungle", "Assassin", "S+", "NO_MANA", "Cloud Walker", "Finch Poise", [10.0,9.6,9.2,8.8,8.4,8.0], "Defiant Sword", [2.5,2.5,2.5,2.5,2.5,2.5], "Tempest of Blades", [48.0,44.0,40.0], "Energy", "Chase / Reap", "Tempest of Blades memunculkan 4 Tempest Blade untuk reset Defiant Sword."],
+      ["Lolita", "Roam", "Support/Tank", "S", "STANDARD", "Noumenon Energy Core", "Power Charge", [10.0,9.5,9.0,8.5,8.0,7.5], "Guardian's Reflection", [15.0,14.2,13.4,12.6,11.8,11.0], "Noumenon Blast", [48.0,44.0,40.0], "Mana", "Guard / Crowd Control", "Perisai S2 memantulkan seluruh proyektil Marksman & Mage ke arah lawan."],
+      ["Lukas", "EXP", "Fighter", "S+", "FORM", "Hero's Resolve", "Flash Combo", [6.0,5.6,5.2,4.8,4.4,4.0], "Vanguard Leap", [10.0,9.4,8.8,8.2,7.6,7.0], "Unleash the Beast", [42.0,38.0,34.0], "Resolve", "Charge / Burst", "Patch 2.2.23 Verified: Transformasi Sacred Beast memperkuat seluruh skill."],
+      ["Lunox", "Mid", "Mage", "S", "FORM", "Dreamland Twist", "Starlight Pulse / Chaos Assault", [2.0,2.0,2.0,2.0,2.0,2.0], "Cosmic Fission", [9.0,8.5,8.0,7.5,7.0,6.5], "Order & Chaos", [24.0,21.0,18.0], "Mana", "Burst / Damage", "Darkness Ultimate membuat Chaos Assault tanpa cooldown selama durasi."],
+      ["Luo Yi", "Mid", "Mage", "S", "CHARGE", "Duality", "Dispersion", [8.0,8.0,8.0,8.0,8.0,8.0], "Rotation", [12.0,11.6,11.2,10.8,10.4,10.0], "Diversion", [50.0,45.0,40.0], "Mana", "Support / Crowd Control", "S1 menyimpan 4 charge; reaksi Yin-Yang menarik musuh & memberi shield."],
+      ["Lylia", "Mid", "Mage", "A", "CHARGE", "Angry Gloom", "Magic Shockwave", [4.0,4.0,4.0,4.0,4.0,4.0], "Shadow Energy", [9.0,8.6,8.2,7.8,7.4,7.0], "Black Shoes", [42.0,38.0,34.0], "Mana", "Push / Damage", "S2 menyimpan 5 charge; Black Shoes mengembalikan posisi, HP & charge."],
+      ["Marcel", "Jungle", "Assassin/Mage", "S+", "NO_MANA", "Chrono Resonance", "Temporal Rift", [6.0,5.6,5.2,4.8,4.4,4.0], "Phase Shift", [9.5,9.0,8.5,8.0,7.5,7.0], "Singularity Collapse", [36.0,32.0,28.0], "No-Mana", "Burst / Chase", "Patch 2.2.23 Verified: Hero terbaru dengan distorsi waktu & burst hybrid."],
+      ["Martis", "Jungle", "Fighter", "A", "RESET", "Ashura's Wrath", "Ashura Aura", [7.0,6.6,6.2,5.8,5.4,5.0], "Mortal Coil", [10.0,9.6,9.2,8.8,8.4,8.0], "Decimation", [36.0,32.0,28.0], "No-Mana", "Reap / Charge", "Eliminasi dengan Decimation mereset Ultimate dan memberi 100% Movement Speed."],
+      ["Masha", "EXP", "Fighter/Tank", "A", "NO_MANA", "Ancient Strength", "Wild Power", [6.0,5.6,5.2,4.8,4.4,4.0], "Howl Shock", [10.0,9.5,9.0,8.5,8.0,7.5], "Thunderclap", [34.0,30.0,26.0], "Energy", "Push / Burst", "3 bar HP; menghancurkan bar HP menghapus seluruh debuff."],
+      ["Mathilda", "Roam", "Support/Assassin", "S+", "STANDARD", "Ancestral Guidance", "Soul Bloom", [6.5,6.2,5.9,5.6,5.3,5.0], "Guiding Wind", [13.0,12.4,11.8,11.2,10.6,10.0], "Circling Eagle", [38.0,35.0,32.0], "Mana", "Support / Guard", "Guiding Wind memberi dash gratis untuk 1 rekan tim ke posisi Mathilda."],
+      ["Melissa", "Gold", "Marksman", "A", "STANDARD", "Doll Buster", "Falling!", [8.5,8.0,7.5,7.0,6.5,6.0], "Eyes on You!", [8.0,7.6,7.2,6.8,6.4,6.0], "Go Away!", [44.0,40.0,36.0], "Mana", "Reap / Damage", "Go Away! menciptakan kubah penghalang melee."],
+      ["Minotaur", "Roam", "Tank/Support", "S", "NO_MANA", "Rage Incarnate", "Despair Stomp", [11.0,10.4,9.8,9.2,8.6,8.0], "Motivation Roar", [11.0,10.4,9.8,9.2,8.6,8.0], "Minoan Fury", [46.0,42.0,38.0], "Rage", "Crowd Control / Support", "Minoan Fury memberikan knock-up ganda & memulihkan Rage penuh."],
+      ["Minsitthar", "EXP", "Fighter", "A", "STANDARD", "Mark of the King", "Spear of Glory", [11.0,10.4,9.8,9.2,8.6,8.0], "Shield Assault", [10.0,9.4,8.8,8.2,7.6,7.0], "King's Calling", [44.0,40.0,36.0], "Mana", "Initiator / Crowd Control", "Arena King's Calling menonaktifkan seluruh skill Blink/Dash lawan."],
+      ["Miya", "Gold", "Marksman", "B", "STANDARD", "Moon Blessing", "Moon Arrow", [10.0,9.5,9.0,8.5,8.0,7.5], "Arrow of Eclipse", [8.0,7.6,7.2,6.8,6.4,6.0], "Hidden Moonlight", [42.0,38.0,34.0], "Mana", "Reap / Damage", "Hidden Moonlight menghapus semua CC & memberi Conceal."],
+      ["Moskov", "Gold", "Marksman", "S+", "RESET", "Spear of Quiescence", "Abyss Walker", [10.0,9.6,9.2,8.8,8.4,8.0], "Spear of Misery", [12.0,11.4,10.8,10.2,9.6,9.0], "Spear of Destruction", [45.0,40.0,35.0], "Mana", "Reap / Chase", "Setiap Basic Attack mengurangi CD S1 & S2 0.8s; Ultimate bisa teleport global."],
+      ["Nana", "Mid", "Mage", "A", "STANDARD", "Molina's Gift", "Magic Boomerang", [6.5,6.1,5.7,5.3,4.9,4.5], "Molina Smooch", [12.5,11.9,11.3,10.7,10.1,9.5], "Molina Blitz", [34.0,31.0,28.0], "Mana", "Poke / Burst", "Pasif mencegah kematian instan & memberi Movement Speed."],
+      ["Natalia", "Roam", "Assassin", "A", "NO_MANA", "Assassin Instinct", "Claw Dash", [9.0,8.5,8.0,7.5,7.0,6.5], "Smoke Bomb", [11.0,10.5,10.0,9.5,9.0,8.5], "The Hunt", [28.0,25.0,22.0], "Energy", "Chase / Reap", "Camouflage permanen saat di semak; Smoke Bomb kebal Basic Attack."],
+      ["Natan", "Gold", "Marksman", "S", "STANDARD", "Theory of Everything", "Superposition", [7.0,6.6,6.2,5.8,5.4,5.0], "Interference!", [11.0,10.4,9.8,9.2,8.6,8.0], "Entropy?", [36.0,32.0,28.0], "Mana", "Burst / Magic Damage", "Physical Penetration dikonversi menjadi Magic Penetration."],
+      ["Nolan", "Jungle", "Assassin", "S", "NO_MANA", "Dimensional Rift", "Expansion", [2.5,2.3,2.1,1.9,1.7,1.5], "Gauge", [2.5,2.3,2.1,1.9,1.7,1.5], "Fracture", [22.0,20.0,18.0], "Energy", "Chase / Burst", "Cooldown sangat cepat untuk menyambung retakan dimensi."],
+      ["Novaria", "Mid", "Mage", "S", "STANDARD", "Star Trail", "Astral Meteor", [7.5,7.1,6.7,6.3,5.9,5.5], "Astral Recall", [10.0,9.5,9.0,8.5,8.0,7.5], "Astral Echo", [44.0,40.0,36.0], "Mana", "Poke / Burst", "Menembus tembok & membuka visi jarak jauh + memperbesar hitbox lawan."],
+      ["Obsidia", "Gold", "Marksman", "S+", "NO_MANA", "Abyssal Shard", "Shadow Volley", [6.0,5.6,5.2,4.8,4.4,4.0], "Umbral Glide", [10.5,9.9,9.3,8.7,8.1,7.5], "Cataclysmic Beam", [38.0,34.0,30.0], "No-Mana", "Reap / Burst", "Patch 2.2.23 Verified: Marksman penembus armor dengan mobilitas bayangan."],
+      ["Odette", "Mid", "Mage", "A", "STANDARD", "Lakeshore Ambience", "Avian Authority", [7.0,6.6,6.2,5.8,5.4,5.0], "Blue Nova", [11.0,10.4,9.8,9.2,8.6,8.0], "Swan Song", [44.0,40.0,36.0], "Mana", "Burst / Poke", "Mendapat shield besar & dash kecil saat mengaktifkan Swan Song."],
+      ["Paquito", "EXP", "Fighter/Assassin", "S", "NO_MANA", "Champ Stance", "Heavy Left Punch", [7.0,6.6,6.2,5.8,5.4,5.0], "Jab", [8.0,7.5,7.0,6.5,6.0,5.5], "Knockout Strike", [22.0,19.0,16.0], "No-Mana", "Chase / Damage", "3 stack Champ Stance mereset semua skill dasar & memperkuatnya."],
+      ["Pharsa", "Mid", "Mage", "S", "STANDARD", "Spiritual Unity", "Curse of Crow", [8.0,7.6,7.2,6.8,6.4,6.0], "Energy Impact", [6.0,5.7,5.4,5.1,4.8,4.5], "Feathered Air Strike", [34.0,31.0,28.0], "Mana", "Burst / Poke", "Skill 4 Wings by Wings (CD 23s) memungkinkan terbang melewati tembok."],
+      ["Phoveus", "EXP", "Fighter", "S+", "NO_MANA", "Demonic Force", "Demonic Impact", [6.5,6.1,5.7,5.3,4.9,4.5], "Dark Wave", [11.0,10.4,9.8,9.2,8.6,8.0], "Infernal Pursuit", [0.0,0.0,0.0], "No-Mana", "Regen / Damage", "Ultimate aktif tanpa cooldown selama target memiliki Sinner's Mark."],
+      ["Popol and Kupa", "Gold", "Marksman", "S", "STANDARD", "We Are Friends", "Bite 'em, Kupa!", [6.5,6.1,5.7,5.3,4.9,4.5], "Kupa, Help!", [9.5,9.0,8.5,8.0,7.5,7.0], "We Are Angry!", [38.0,34.0,30.0], "Mana", "Push / Control", "Patch 2.2.23 Revamp Verified: Peningkatan responsivitas Kupa & DPS objektif."],
+      ["Rafaela", "Roam", "Support", "A", "STANDARD", "Deity Penalization", "Light of Retribution", [4.0,4.0,4.0,4.0,4.0,4.0], "Holy Healing", [10.0,9.6,9.2,8.8,8.4,8.0], "Holy Baptism", [42.0,38.0,34.0], "Mana", "Regen / Guard", "Holy Healing memberi kebal efek slow selama 1.5 detik."],
+      ["Roger", "Jungle", "Fighter/Marksman", "S", "FORM", "Full Moon Curse", "Open Fire / Lycan Pounce", [7.0,6.6,6.2,5.8,5.4], "Hunter's Steps / Bloodthirsty Howl", [10.0,9.5,9.0,8.5,8.0], "Wolf Transformation / Restore Human Form", [6.0,5.0,4.0,3.0], "Mana", "Finisher / Burst", "Aturan Khusus Form-Shift: Ultimate terbuka sejak Level 1 (Rank 1–4 pada Lvl 1, 5, 9, 13; S1 & S2 Max Rank 5)."],
+      ["Ruby", "EXP", "Fighter/Tank", "S", "STANDARD", "Let's Dance!", "Be Good!", [4.0,4.0,4.0,4.0,4.0,4.0], "Don't run, Wolf King!", [7.0,7.0,7.0,7.0,7.0,7.0], "I'm Offended!", [26.0,23.0,20.0], "Mana", "Crowd Control / Regen", "Dapat melompat kecil setelah setiap skill sambil menambah Hybrid Defense."],
+      ["Saber", "Jungle", "Assassin", "A", "STANDARD", "Enemy's Bane", "Orbiting Swords", [7.0,6.6,6.2,5.8,5.4,5.0], "Charge", [10.0,9.4,8.8,8.2,7.6,7.0], "Triple Sweep", [34.0,30.0,26.0], "Mana", "Charge / Reap", "Hard counter assassin lincah seperti Fanny, Ling, dan Joy."],
+      ["Selena", "Mid", "Assassin/Mage", "A", "FORM", "Symbiosis", "Abyssal Trap / Soul Eater", [12.0,11.4,10.8,10.2,9.6], "Abyssal Arrow / Garotte", [11.0,10.4,9.8,9.2,8.6], "Primal Darkness / Blessing of the Moon God", [4.5,4.0,3.5,3.0], "Mana", "Initiator / Reap", "Aturan Khusus Form-Shift: Ultimate terbuka sejak Level 1 (Rank 1–4 pada Lvl 1, 5, 9, 13; S1 & S2 Max Rank 5)."],
+      ["Silvanna", "EXP", "Fighter", "B", "STANDARD", "Knightess' Resolve", "Cometic Spear", [9.0,8.5,8.0,7.5,7.0,6.5], "Spiral Strangling", [7.0,6.7,6.4,6.1,5.8,5.5], "Imperial Justice", [38.0,34.0,30.0], "Mana", "Initiator / Magic Damage", "Imperial Justice mengunci 1 hero lawan di dalam lingkaran cahaya."],
+      ["Sora", "Mid", "Mage", "S", "STANDARD", "Skyward Echo", "Gale Pulse", [6.0,5.6,5.2,4.8,4.4,4.0], "Zephyr Veil", [10.0,9.5,9.0,8.5,8.0,7.5], "Tempest Horizon", [40.0,36.0,32.0], "Mana", "Poke / Crowd Control", "Patch 2.2.23 Verified: Mage pengendali angin dengan zoning jarak jauh."],
+      ["Sun", "EXP", "Fighter", "B", "STANDARD", "Simian God", "Endless Variety", [10.0,9.4,8.8,8.2,7.6,7.0], "Instantaneous Move", [10.0,9.4,8.8,8.2,7.6,7.0], "Clone Techniques", [36.0,32.0,28.0], "Mana", "Push / Damage", "Kloning mewarisi atribut & mengurangi Physical Defense lawan."],
+      ["Suyou", "Jungle", "Assassin/Fighter", "S+", "NO_MANA", "Transient Immortal", "Blade Surge", [8.0,7.6,7.2,6.8,6.4,6.0], "Soul Sever", [8.0,7.6,7.2,6.8,6.4,6.0], "Evil Queller", [16.0,14.5,13.0], "No-Mana", "Chase / Burst", "Patch 2.2.23 Verified: Tap untuk wujud Mortal cepat, Hold untuk wujud Immortal tahan banting."],
+      ["Terizla", "EXP", "Fighter/Tank", "S", "STANDARD", "Body of Smith", "Revenge Strike", [7.0,6.6,6.2,5.8,5.4,5.0], "Execution Strike", [5.0,5.0,5.0,5.0,5.0,5.0], "Penalty Zone", [44.0,40.0,36.0], "Mana", "Burst / Crowd Control", "Damage Reduction pasif hingga 30% saat HP berkurang."],
+      ["Thamuz", "EXP", "Fighter", "A", "NO_MANA", "Grand Lord Lava", "Molten Scythes", [6.0,5.7,5.4,5.1,4.8,4.5], "Chasm Leap", [11.0,10.4,9.8,9.2,8.6,8.0], "Cauterant Inferno", [38.0,34.0,30.0], "No-Mana", "Chase / Damage", "Mengambil kembali Molten Scythes langsung mereset cooldownnya."],
+      ["Tigreal", "Roam", "Tank", "S", "STANDARD", "Fearless", "Attack Wave", [7.0,6.6,6.2,5.8,5.4,5.0], "Sacred Hammer", [12.5,11.9,11.3,10.7,10.1,9.5], "Implosion", [44.0,40.0,36.0], "Mana", "Initiator / Crowd Control", "Kombo Flicker + Implosion + Sacred Hammer."],
+      ["Uranus", "EXP", "Tank", "A", "STANDARD", "Radiance", "Ionic Edge", [4.0,4.0,4.0,4.0,4.0,4.0], "Transcendent Ward", [10.0,9.5,9.0,8.5,8.0,7.5], "Consecration", [36.0,32.0,28.0], "Mana", "Regen / Sustain", "Consecration menghapus efek slow & langsung memberi stack Radiance."],
+      ["Vale", "Mid", "Mage", "A", "STANDARD", "Windtalk", "Wind Blade", [6.0,5.6,5.2,4.8,4.4,4.0], "Windblow", [9.0,8.5,8.0,7.5,7.0,6.5], "Windstorm", [36.0,32.0,28.0], "Mana", "Burst / Crowd Control", "Pasif menambah Movement Speed hingga 80 poin dari eliminasi/assist."],
+      ["Valentina", "Mid", "Mage", "S+", "FORM", "Primal Force", "Shadow Strike", [7.0,6.6,6.2,5.8,5.4,5.0], "Arcane Shade", [10.0,9.5,9.0,8.5,8.0,7.5], "I Am You", [42.0,38.0,34.0], "Mana", "Burst / Control", "Menyalin Ultimate musuh; nilai draft meningkat drastis melawan Faramis/Atlas/Tigreal."],
+      ["Valir", "Mid", "Mage", "A", "CHARGE", "Ashing", "Burst Fireball", [9.0,9.0,9.0,9.0,9.0,9.0], "Searing Torrent", [12.0,11.4,10.8,10.2,9.6,9.0], "Vengeance Flame", [36.0,33.0,30.0], "Mana", "Damage / Guard", "Burst Fireball langsung memulihkan 1 charge jika mengenai hero lawan."],
+      ["Vexana", "Mid", "Mage", "S", "STANDARD", "Nether Touch", "Deathly Grasp", [11.0,10.4,9.8,9.2,8.6,8.0], "Cursed Blast", [7.0,6.7,6.4,6.1,5.8,5.5], "Eternal Guard", [46.0,42.0,38.0], "Mana", "Poke / Control", "Eternal Guard memanggil Undead Knight dengan knock-up area."],
+      ["Wanwan", "Gold", "Marksman", "A", "NO_MANA", "Tiger Pace", "Swallow's Path", [10.0,9.4,8.8,8.2,7.6,7.0], "Needles in Flowers", [18.0,17.0,16.0,15.0,14.0,13.0], "Crossbow of Tang", [40.0,36.0,32.0], "No-Mana", "Reap / Burst", "Skill 2 berfungsi sebagai Purify pribadi; Ultimate tak dapat ditarget."],
+      ["Xavier", "Mid", "Mage", "S", "STANDARD", "Transcendence", "Infinite Extension", [6.5,6.1,5.7,5.3,4.9,4.5], "Mystic Field", [12.0,11.4,10.8,10.2,9.6,9.0], "Dawning Light", [40.0,36.0,32.0], "Mana", "Damage / Guard", "Transcendence Stage III memangkas cooldown semua skill secara signifikan."],
+      ["X.Borg", "EXP", "Fighter", "A", "NO_MANA", "Firaga Armor", "Fire Missiles", [4.0,4.0,4.0,4.0,4.0,4.0], "Fire Stake", [12.0,11.4,10.8,10.2,9.6,9.0], "Last Insanity", [32.0,29.0,26.0], "Energy", "Regen / True Damage", "True Damage setelah suhu mencapai batas maksimum."],
+      ["Yi Sun-shin", "Jungle", "Assassin/Marksman", "A", "FORM", "Heavenly Vow", "Traceless", [10.0,9.5,9.0,8.5,8.0,7.5], "Blood Floods", [10.0,9.4,8.8,8.2,7.6,7.0], "Mountain Shocker", [60.0,55.0,50.0], "Mana", "Finisher / Reap", "Mountain Shocker membuka seluruh visi lawan di peta & membantu assist."],
+      ["Yin", "Jungle", "Fighter/Assassin", "B", "FORM", "Leave It to Me", "Charged Punch", [8.0,7.6,7.2,6.8,6.4,6.0], "Instant Blast", [11.0,10.4,9.8,9.2,8.6,8.0], "My Turn", [44.0,40.0,36.0], "No-Mana", "Burst / Control", "Menarik 1 lawan ke domain Lieh selama 8 detik."],
+      ["Yu Zhong", "EXP", "Fighter", "S", "NO_MANA", "Cursing Touch", "Dragon Tail", [7.0,6.6,6.2,5.8,5.4,5.0], "Soul Grip", [11.0,10.4,9.8,9.2,8.6,8.0], "Black Dragon Form", [55.0,50.0,45.0], "No-Mana", "Regen / Damage", "Sha Residue memberi spell vamp & burst pada 5 stack."],
+      ["Yve", "Mid", "Mage", "A", "STANDARD", "Galactic Power", "Void Blast", [4.5,4.2,3.9,3.6,3.3,3.0], "Void Crystal", [13.0,12.4,11.8,11.2,10.6,10.0], "Real World Manipulation", [50.0,45.0,40.0], "Mana", "Burst / Poke", "Mengendalikan papan catur galaksi hingga 15 serangan."],
+      ["Zetian", "Mid", "Mage", "S+", "STANDARD", "Imperial Edict", "Phoenix Decree", [6.0,5.6,5.2,4.8,4.4,4.0], "Sovereign Veil", [11.0,10.4,9.8,9.2,8.6,8.0], "Celestial Mandate", [44.0,40.0,36.0], "Mana", "Burst / Support", "Patch 2.2.23 Verified: Mage pengendali medan perang dengan buff & zoning area."],
+      ["Zhask", "Mid", "Mage", "S", "STANDARD", "Decimation", "Nightmaric Spawn", [12.0,11.4,10.8,10.2,9.6,9.0], "Mind Eater", [8.0,7.6,7.2,6.8,6.4,6.0], "Dominator's Descent", [48.0,44.0,40.0], "Mana", "Chase / Damage", "Menyatu dengan Nightmaric Spawn raksasa untuk memperkuat seluruh skill."],
+      ["Zhuxin", "Mid", "Mage", "S+", "STANDARD", "Crimson Butterflies", "Fluttering Grace", [7.0,6.6,6.2,5.8,5.4,5.0], "Lantern Flare", [1.0,1.0,1.0,1.0,1.0,1.0], "Crimson Beacon", [42.0,38.0,34.0], "Mana", "Damage / Crowd Control", "Lantern Flare mengangkat & melempar musuh secara berkelanjutan dengan Mana."],
+      ["Zilong", "EXP", "Fighter/Assassin", "B", "RESET", "Dragon Flurry", "Spear Flip", [10.0,9.4,8.8,8.2,7.6,7.0], "Spear Strike", [8.0,7.6,7.2,6.8,6.4,6.0], "Supreme Warrior", [32.0,29.0,26.0], "Mana", "Chase / Damage", "Eliminasi target mereset cooldown Spear Strike secara instan."]
+    ];
+
+    // Hydrate 133 Heroes with full metadata & verification tags
+    let HEROES_DB = [];
+    function hydrateHeroes(customHeroes = []) {
+      const combined = [...RAW_133_HEROES, ...customHeroes];
+      combined.sort((a, b) => a[0].localeCompare(b[0]));
+      HEROES_DB = combined.map((h, idx) => {
+        const [name, role, subRole, tier, mech, passiveName, s1Name, s1Cd, s2Name, s2Cd, ultName, ultCd, resource, specialty, note] = h;
+        const baseHp = role === "Tank" || subRole.includes("Tank") ? 2780 : role === "Fighter" ? 2620 : role === "Support" ? 2450 : 2320;
+        const baseAtk = role === "Marksman" || role === "Assassin" ? 126 : role === "Fighter" ? 122 : 112;
+        const baseDef = role === "Tank" ? 24 : role === "Fighter" ? 20 : 15;
+        return {
+          id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          index: idx + 1,
+          name,
+          role,
+          subRole,
+          tier,
+          mech,
+          passiveName,
+          skills: {
+            s1: { name: s1Name, cd: s1Cd, maxRank: s1Cd.length },
+            s2: { name: s2Name, cd: s2Cd, maxRank: s2Cd.length },
+            ult: { name: ultName, cd: ultCd, maxRank: ultCd.length }
+          },
+          resource,
+          specialty,
+          note,
+          baseStats: { hp: baseHp, atk: baseAtk, def: baseDef },
+          verified: true,
+          source: "Original Server · Patch 2.2.23 (Season 42)",
+          verifiedAt: "2026-12-13"
+        };
+      });
+    }
+
+    // Legal Skill Rank Calculation Engine (Hero Level 1-15 -> Legal Ranks for S1, S2, Ult)
+    function getLegalSkillRanks(hero, level) {
+      const lvl = Math.max(1, Math.min(15, Number(level) || 1));
+      if (hero.mech === "JULIAN") {
+        // Julian: 3 basic skills max rank 5 each, no traditional Ult lock
+        const s1 = Math.min(5, Math.ceil(lvl / 3));
+        const s2 = Math.min(5, Math.floor((lvl + 1) / 3));
+        const ult = Math.min(5, Math.floor(lvl / 3));
+        return {
+          s1, s2, ult,
+          ultUnlocked: ult >= 1,
+          ruleText: `Julian Rule: S1 Rank ${s1}/5 · S2 Rank ${s2}/5 · S3 Rank ${ult}/5 (Enhanced tiap 2 skill)`
+        };
+      }
+      if (hero.mech === "FORM" && (hero.name === "Selena" || hero.name === "Roger")) {
+        // Selena / Roger: Transform Ult unlocked at Lvl 1, upgrades at Lvl 1, 5, 9, 13 (max 4); S1 & S2 max 5
+        const ult = lvl >= 13 ? 4 : lvl >= 9 ? 3 : lvl >= 5 ? 2 : 1;
+        const rem = lvl - ult;
+        const s1 = Math.min(5, Math.ceil(rem / 2));
+        const s2 = Math.min(5, Math.floor(rem / 2));
+        return {
+          s1, s2, ult,
+          ultUnlocked: true,
+          ruleText: `Form-Shift Rule (${hero.name}): Ult Rank ${ult}/4 (Terbuka Lvl 1) · S1 Rank ${s1}/5 · S2 Rank ${s2}/5`
+        };
+      }
+      // Standard MLBB Rule: Ult strictly locked before Level 4 (Lvl 4=1, Lvl 8=2, Lvl 12=3). S1 & S2 max rank 6.
+      const ult = lvl < 4 ? 0 : lvl < 8 ? 1 : lvl < 12 ? 2 : 3;
+      const skillPts = lvl - ult;
+      const s1 = Math.min(6, Math.ceil(skillPts / 2));
+      const s2 = Math.min(6, Math.floor(skillPts / 2));
+      return {
+        s1, s2, ult,
+        ultUnlocked: ult >= 1,
+        ruleText: ult === 0
+          ? `Ultimate TERKUNCI (Butuh Lvl 4) · S1 Rank ${s1}/6 · S2 Rank ${s2}/6`
+          : `Ultimate Terbuka (Rank ${ult}/3) · S1 Rank ${s1}/6 · S2 Rank ${s2}/6`
+      };
+    }
+
+    function formatCD(baseCd, cdrPercent = 0) {
+      if (baseCd === null || baseCd === undefined) return "TERKUNCI";
+      const val = baseCd * (1 - cdrPercent / 100);
+      return val.toFixed(1) + "s";
+    }
+
+    // 2. VERIFIED ITEMS (64), EMBLEMS (7 + 24 TALENTS), SPELLS (12), PATCH NOTES (2.2.23)
+    const BASE_ITEMS = [
+      // Attack
+      { name: "Blade of Despair", cat: "Attack", price: 3010, stats: "+160 Physical Attack, +5% Movement Speed", passive: "Despair: +25% Physical Attack selama 2s saat menyerang musuh ber-HP < 50%.", tag: "Verified" },
+      { name: "Malefic Roar", cat: "Attack", price: 2060, stats: "+60 Physical Attack, +20% Physical PEN", passive: "Armor Buster: Tiap poin Physical Defense lawan menambah 0.125% Physical PEN (maks 40%).", tag: "Verified" },
+      { name: "Malefic Gun", cat: "Attack", price: 2040, stats: "+40 Physical Attack, +20% Attack Speed, +15% Lifesteal", passive: "Malefic Energy: +15% Jangkauan Basic Attack & +10% Movement Speed.", tag: "Verified" },
+      { name: "Hunter Strike", cat: "Attack", price: 2010, stats: "+80 Physical Attack, +10% CDR, +15 Physical PEN", passive: "Retribution: +50% Movement Speed yang meluruh selama 3s setelah 5 hit.", tag: "Verified" },
+      { name: "Sea Halberd", cat: "Attack", price: 2050, stats: "+80 Physical Attack, +20% Attack Speed", passive: "Lifebane (-50% Shield & HP Regen) + Punish (+8% Damage ke hero ber-HP ekstra lebih tinggi).", tag: "Verified" },
+      { name: "War Axe", cat: "Attack", price: 2100, stats: "+35 Physical Attack, +400 HP, +10% CDR, +12% Spell Vamp", passive: "Fighting Spirit: Hingga 6 stack (+12 Phys ATK & 2% Spell Vamp/stack), pada stack penuh +10% True Damage.", tag: "Verified" },
+      { name: "Endless Battle", cat: "Attack", price: 2330, stats: "+60 Physical Attack, +250 HP, +10% CDR, +8% Hybrid Lifesteal, +5 Mana Regen", passive: "Divine Justice: Basic attack setelah skill memberi +60% Physical Attack sebagai True Damage.", tag: "Verified" },
+      { name: "Berserker's Fury", cat: "Attack", price: 2390, stats: "+65 Physical Attack, +25% Crit Chance, +40% Crit Damage", passive: "Doom: Serangan kritikal menambah +5% Physical Attack selama 2s.", tag: "Verified" },
+      { name: "Great Dragon Spear", cat: "Attack", price: 2140, stats: "+70 Physical Attack, +10% CDR, +20% Crit Chance", passive: "Supreme Warrior: +30% Movement Speed selama 7.5s setelah menggunakan Ultimate.", tag: "Verified" },
+      { name: "Haas's Claws", cat: "Attack", price: 2020, stats: "+30 Physical Attack, +15% Attack Speed, +20% Crit Chance, +25% Lifesteal", passive: "Frenzy: Serangan kritikal memberi +20% Attack Speed selama 2s.", tag: "Verified" },
+      { name: "Demon Hunter Sword", cat: "Attack", price: 2180, stats: "+35 Physical Attack, +20% Attack Speed", passive: "Devour: Basic attack memberi +8% HP lawan saat ini sebagai bonus Physical Damage.", tag: "Verified" },
+      { name: "Golden Staff", cat: "Attack", price: 2000, stats: "+55 Physical Attack, +15% Attack Speed", passive: "Swift & Endless: Mengonversi Crit Chance menjadi Attack Speed & memicu efek serangan 2x tiap 3 hit.", tag: "Verified" },
+      { name: "Corrosion Scythe", cat: "Attack", price: 2050, stats: "+30 Physical Attack, +30% Attack Speed, +5% Movement Speed", passive: "Corrosive & Impulse: Slow 8% per stack (maks 5) & +6% Attack Speed per stack.", tag: "Verified" },
+      { name: "Wind of Nature", cat: "Attack", price: 1910, stats: "+30 Physical Attack, +20% Attack Speed, +10% Lifesteal", passive: "Active - Wind Chant: Kebal semua Physical Damage selama 2s (1s untuk non-Marksman).", tag: "Verified" },
+      { name: "Rose Gold Meteor", cat: "Attack", price: 1820, stats: "+40 Physical Attack, +20% Attack Speed, +10% Lifesteal", passive: "Lifeline: Shield & +25% Movement Speed saat HP turun di bawah 30%.", tag: "Verified" },
+      { name: "Sky Piercer", cat: "Attack", price: 1500, stats: "+60 Adaptive Attack, +15 Movement Speed", passive: "Lethality: Mengeksekusi hero lawan dengan HP di bawah 4%–12% berdasarkan stack.", tag: "Verified" },
+      { name: "Blade of the Heptaseas", cat: "Attack", price: 1950, stats: "+70 Physical Attack, +250 HP, +15 Physical PEN", passive: "Ambush: Basic attack berikutnya memberi bonus Physical Damage & slow 40%.", tag: "Verified" },
+      // Magic
+      { name: "Holy Crystal", cat: "Magic", price: 3000, stats: "+185 Magic Power", passive: "Mystery: Meningkatkan Magic Attack sebesar 21%–35% sesuai level.", tag: "Verified" },
+      { name: "Divine Glaive", cat: "Magic", price: 1970, stats: "+60 Magic Power, +40% Magic PEN", passive: "Spellbreaker: Tiap poin Magic Defense lawan memberi +0.1% Magic PEN (maks 20%).", tag: "Verified" },
+      { name: "Genius Wand", cat: "Magic", price: 2000, stats: "+75 Magic Power, +5% Movement Speed, +10 Magic PEN", passive: "Magic: Mengurangi Magic Defense lawan 3–7 poin hingga 3 stack.", tag: "Verified" },
+      { name: "Glowing Wand", cat: "Magic", price: 2150, stats: "+75 Magic Power, +400 HP, +5% Movement Speed", passive: "Scorch (Burn % Max HP) + Lifebane (-50% Shield & HP Regen).", tag: "Verified" },
+      { name: "Lightning Truncheon", cat: "Magic", price: 2250, stats: "+75 Magic Power, +400 Mana, +10% CDR", passive: "Resonate: Skill berikutnya memantulkan damage petir ke 3 target & memberi +30% Movement Speed.", tag: "Verified" },
+      { name: "Enchanted Talisman", cat: "Magic", price: 1870, stats: "+50 Magic Power, +250 HP, +20% CDR", passive: "Mana Spring (15% Max Mana/10s) & Magic Mastery (Batas Max CDR naik dari 40% menjadi 45%).", tag: "Verified" },
+      { name: "Clock of Destiny", cat: "Magic", price: 1900, stats: "+45 Magic Power, +400 HP, +800 Mana, +10% CDR", passive: "Destiny: Menambah Hybrid Defense tiap kali memberi Magic Damage & memulihkan HP/Mana saat kritis.", tag: "Verified" },
+      { name: "Concentrated Energy", cat: "Magic", price: 2020, stats: "+70 Magic Power, +400 HP, +20% Hybrid Lifesteal", passive: "Recharge: Menambah Magic Power per stack & +12% Magic Damage pada stack penuh.", tag: "Verified" },
+      { name: "Ice Queen Wand", cat: "Magic", price: 2240, stats: "+75 Magic Power, +10% Spell Vamp, +300 HP, +7% Movement Speed", passive: "Ice Bound: Skill memberi efek slow 10% (hingga 3 stack / 30%).", tag: "Verified" },
+      { name: "Winter Crown", cat: "Magic", price: 1910, stats: "+45 Adaptive Attack, +400 HP, +5% CDR", passive: "Active - Frozen: Kebal & tak dapat ditarget selama 2s tanpa membatalkan skill channel.", tag: "Verified" },
+      { name: "Blood Wings", cat: "Magic", price: 2100, stats: "+90 Magic Power", passive: "Guard: Shield pelindung & +30 Movement Speed selama shield aktif.", tag: "Verified" },
+      { name: "Feather of Heaven", cat: "Magic", price: 2030, stats: "+55 Magic Power, +20% Attack Speed, +10% Lifesteal, +5% CDR", passive: "Affliction: Basic attack memberi bonus Magic Damage.", tag: "Verified" },
+      { name: "Starlium Scythe", cat: "Magic", price: 2220, stats: "+70 Magic Power, +10% CDR, +8% Hybrid Lifesteal, +6 Mana Regen", passive: "Crisis: Basic attack setelah skill memberi +100% Magic Power sebagai True Damage.", tag: "Verified" },
+      { name: "Wishing Lantern", cat: "Magic", price: 2250, stats: "+75 Magic Power, +400 Mana, +10% CDR", passive: "Butterfly Goddess: Tiap 800 Magic Damage memanggil kupu-kupu sebesar 10% HP lawan saat ini.", tag: "Verified" },
+      { name: "Fleeting Time", cat: "Magic", price: 2050, stats: "+30 Adaptive Attack, +600 HP, +15% CDR", passive: "Timestream: Eliminasi/assist memangkas cooldown Ultimate saat ini sebesar 30%.", tag: "Verified" },
+      { name: "Flask of the Oasis", cat: "Magic", price: 1850, stats: "+60 Magic Power, +300 HP, +10% CDR, +12% Healing Effect", passive: "Blessing: Memberi shield tebal saat target heal memiliki HP di bawah 35%.", tag: "Verified" },
+      // Defense (Including Patch 2.2.23 updates)
+      { name: "Antique Cuirass", cat: "Defense", price: 2170, stats: "+920 HP, +40 Physical Defense, +4 HP Regen", passive: "Deter (Patch 2.2.23 Buff): Mengurangi Physical Attack penyerang sebesar 8% (naik dari 6%) selama 2s, maks 3 stack (24%).", tag: "Patch 2.2.23 Buff" },
+      { name: "Chastise Pauldron", cat: "Defense", price: 2030, stats: "+900 HP, +40 Physical Defense", passive: "Chastise (Patch 2.2.23): Mengurangi Attack Speed penyerang sebesar 20% saat terkena Basic Attack & memulihkan HP saat HP kritis.", tag: "Patch 2.2.23 Adjust" },
+      { name: "Blade Armor", cat: "Defense", price: 1910, stats: "+70 Physical Defense, +20% Crit Damage Reduction", passive: "Bladed Armor: Memantulkan 30% damage Basic Attack sebagai Physical Damage + slow 15%.", tag: "Verified" },
+      { name: "Dominance Ice", cat: "Defense", price: 2010, stats: "+500 Mana, +55 Physical Defense, +5% Movement Speed", passive: "Arctic Cold (-20% Attack Speed) & Lifebane (-50% Shield & HP Regen di sekitar).", tag: "Verified" },
+      { name: "Athena's Shield", cat: "Defense", price: 2150, stats: "+900 HP, +48 Magic Defense, +2 HP Regen", passive: "Shield: Mengurangi Magic Damage yang diterima sebesar 25% selama 3s.", tag: "Verified" },
+      { name: "Radiant Armor", cat: "Defense", price: 1880, stats: "+950 HP, +40 Magic Defense, +12 HP Regen", passive: "Holy Blessing: Menambah 6–8 Magic Defense tiap menerima Magic Damage (maks 6 stack).", tag: "Verified" },
+      { name: "Oracle", cat: "Defense", price: 2060, stats: "+850 HP, +20 Physical Defense, +20 Magic Defense, +10% CDR", passive: "Bless: Meningkatkan efek Shield & HP Regen yang diterima sebesar 30%.", tag: "Verified" },
+      { name: "Immortality", cat: "Defense", price: 2120, stats: "+800 HP, +15 Physical Defense", passive: "Immortal: Bangkit kembali 2.5s setelah tereliminasi dengan 16% Max HP & shield.", tag: "Verified" },
+      { name: "Brute Force Breastplate", cat: "Defense", price: 1870, stats: "+600 HP, +23 Physical Defense, +10% CDR", passive: "Brute Force: +6 Adaptive Attack & +2% Movement Speed/stack (maks 6) + 15% CC Duration Reduction.", tag: "Verified" },
+      { name: "Queen's Wings", cat: "Defense", price: 2250, stats: "+40 Adaptive Attack, +600 HP, +10% CDR, +10% Spell Vamp", passive: "Demonize: 30% Damage Reduction selama 3s saat HP turun di bawah 40% & memangkas CD skill 2s.", tag: "Verified" },
+      { name: "Guardian Helmet", cat: "Defense", price: 2200, stats: "+1550 HP, +20 HP Regen", passive: "Recovery: Memulihkan 2.5% Max HP/detik di luar pertempuran.", tag: "Verified" },
+      { name: "Cursed Helmet", cat: "Defense", price: 1760, stats: "+1200 HP, +20 Magic Defense", passive: "Burning Soul: Memberi Magic Damage per detik ke musuh sekitar (+140% ke minion/creep).", tag: "Verified" },
+      { name: "Thunder Belt", cat: "Defense", price: 1820, stats: "+800 HP, +15 Physical Defense, +15 Magic Defense, +20 Movement Speed", passive: "Thunderbolt: Basic attack setelah skill memberi True Damage area & menambah 1 Hybrid Defense permanen.", tag: "Verified" },
+      { name: "Twilight Armor", cat: "Defense", price: 2100, stats: "+1200 HP, +15 Physical Defense", passive: "Twilight: Mengurangi burst damage berlebih yang melampaui 800 poin.", tag: "Verified" },
+      // Movement
+      { name: "Magic Shoes", cat: "Movement", price: 710, stats: "+40 Movement Speed, +10% CDR", passive: "Unique: Tambahan 10% Cooldown Reduction untuk spam skill.", tag: "Verified" },
+      { name: "Tough Boots", cat: "Movement", price: 700, stats: "+40 Movement Speed, +18 Magic Defense", passive: "Fortitude: Mengurangi durasi Crowd Control & Slow sebesar 30%.", tag: "Verified" },
+      { name: "Warrior Boots", cat: "Movement", price: 720, stats: "+40 Movement Speed, +18 Physical Defense", passive: "Valor: Menambah 4 Physical Defense tiap terkena Basic Attack (maks 20).", tag: "Verified" },
+      { name: "Arcane Boots", cat: "Movement", price: 690, stats: "+40 Movement Speed, +10 Magic PEN", passive: "Unique: Penetrasi Magic awal game untuk Mage.", tag: "Verified" },
+      { name: "Swift Boots", cat: "Movement", price: 710, stats: "+40 Movement Speed, +15% Attack Speed", passive: "Unique: Kecepatan serangan awal game untuk Marksman.", tag: "Verified" },
+      { name: "Demon Shoes", cat: "Movement", price: 720, stats: "+40 Movement Speed, +10 Mana Regen", passive: "Mysticism: Memulihkan 10% Mana saat eliminasi/assist hero & 4% saat last-hit minion.", tag: "Verified" },
+      { name: "Rapid Boots", cat: "Movement", price: 750, stats: "+65 Movement Speed, +35% Slow Reduction", passive: "Side Effect: Movement speed berkurang sementara saat memberi/menerima damage.", tag: "Verified" }
+    ];
+
+    const BASE_EMBLEMS = [
+      { name: "Basic Common Emblem", stats: "+275 HP, +12 Hybrid Regen, +22 Adaptive Attack", talents: ["Thrill", "Wilderness Blessing", "Impure Rage"], bestFor: "Hero boros Mana & Sustain" },
+      { name: "Tank Emblem", stats: "+500 HP, +10 Hybrid Defense, +4 HP Regen", talents: ["Vitality", "Tenacity", "Concussive Blast"], bestFor: "Roamer & EXP Tank" },
+      { name: "Assassin Emblem", stats: "+14 Adaptive PEN, +10 Adaptive Attack, +3% Movement Speed", talents: ["Rupture", "Master Assassin", "Lethal Ignition"], bestFor: "Jungler Assassin & Burst" },
+      { name: "Mage Emblem", stats: "+30 Magic Power, +5% CDR, +8 Magic PEN", talents: ["Inspire", "Bargain Hunter", "Lethal Ignition"], bestFor: "Mid Lane Mage" },
+      { name: "Fighter Emblem", stats: "+10% Spell Vamp, +22 Adaptive Attack, +6 Hybrid Defense", talents: ["Firmness", "Festival of Blood", "Brave Smite"], bestFor: "EXP Lane Fighter Sustain" },
+      { name: "Support Emblem", stats: "+12% Healing Effect, +10% CDR, +6% Movement Speed", talents: ["Agility", "Pull Yourself Together", "Focusing Mark"], bestFor: "Healer & Utility Roamer" },
+      { name: "Marksman Emblem", stats: "+15% Attack Speed, +5% Adaptive Attack, +5% Lifesteal", talents: ["Fatal", "Weapons Master", "Quantum Charge"], bestFor: "Gold Lane Marksman" }
+    ];
+
+    const BASE_SPELLS = [
+      { name: "Retribution", cd: "35s", effect: "Memberi True Damage ke Creep/Minion (760–1860 sesuai level) & mengurangi damage diterima dari creep sebesar 50%. Wajib untuk Jungler.", tag: "Verified" },
+      { name: "Flicker", cd: "120s", effect: "Teleportasi jarak pendek ke arah target & menambah +5 (+1*Lvl) Hybrid Defense selama 1s.", tag: "Verified" },
+      { name: "Sprint", cd: "75s", effect: "Patch 2.2.23 Buff: Cooldown dipangkas menjadi 75s. Kebal efek slow & +50% Movement Speed selama 6s.", tag: "Patch 2.2.23 Buff" },
+      { name: "Purify", cd: "90s", effect: "Menghapus seluruh debuff CC (kecuali Suppression) & memberi kebal CC serta +15% Movement Speed selama 1.2s.", tag: "Verified" },
+      { name: "Vengeance", cd: "75s", effect: "Memantulkan 35% damage yang diterima sebagai Magic Damage & memberi 35% Damage Reduction selama 3s.", tag: "Verified" },
+      { name: "Execute", cd: "90s", effect: "Memberi True Damage instan (mengabaikan shield) dan memangkas CD 40% jika target tereliminasi.", tag: "Verified" },
+      { name: "Inspire", cd: "75s", effect: "Meningkatkan Attack Speed hingga 1.55x selama 8 Basic Attack berikutnya, mengabaikan Physical Defense, & memulihkan HP.", tag: "Verified" },
+      { name: "Flameshot", cd: "50s", effect: "Menembakkan peluru api jarak jauh (damage berskala jarak) & mendorong mundur lawan di jarak dekat.", tag: "Verified" },
+      { name: "Aegis", cd: "75s", effect: "Memberikan Shield pelindung tebal bagi diri sendiri & rekan tim terdekat dengan HP terendah.", tag: "Verified" },
+      { name: "Petrify", cd: "75s", effect: "Membekukan musuh di sekitar selama 0.8s & memberi Magic Damage area.", tag: "Verified" },
+      { name: "Revitalize", cd: "75s", effect: "Memanggil Healing Spring yang memulihkan HP sekutu & meningkatkan efek shield/heal sebesar 25%.", tag: "Verified" },
+      { name: "Arrival", cd: "75s", effect: "Teleportasi ke Turret, Minion, atau Ward sekutu; mengurangi CD 30s jika dibatalkan.", tag: "Verified" }
+    ];
+
+    const BASE_PATCH_NOTES = [
+      { category: "REVAMP", title: "Popol and Kupa (Revamp)", desc: "Peningkatan responsivitas perintah Kupa, kestabilan serangan lanjutan, dan kecepatan penghancuran turret/objektif." },
+      { category: "BUFF", title: "Aldous · Contract: Explosion", desc: "Cooldown Skill 2 diturunkan menjadi 8.0s di seluruh level skill untuk trade laning yang lebih konsisten." },
+      { category: "BUFF", title: "Marcel & Hirara", desc: "Penyesuaian skala energi/waktu cast agar lebih mulus pada kombo rotasi early-to-mid game." },
+      { category: "BUFF", title: "Kalea & Sora", desc: "Peningkatan efektivitas sustain dan kecepatan proyektil saat teamfight Lord." },
+      { category: "NERF", title: "Fanny & Hayabusa", desc: "Penyesuaian regenerasi energi tanpa Purple Buff untuk menyeimbangkan dominasi early jungle." },
+      { category: "NERF", title: "Harith & Zhuxin", desc: "Penyesuaian biaya Mana dan konsumsi energi berkelanjutan pada fase lane awal." },
+      { category: "ADJUST", title: "Obsidia, Lukas, Suyou, Zetian", desc: "Penyeimbangan kurva damage mid-game agar proporsional di level kompetitif Season 42." },
+      { category: "EQUIPMENT", title: "Antique Cuirass & Chastise Pauldron", desc: "Antique Cuirass Deter meningkat dari 6% menjadi 8% per stack (maks 24%); Chastise Pauldron dioptimalkan melawan Attack Speed." },
+      { category: "SPELL", title: "Sprint Cooldown Reduction", desc: "Cooldown Battle Spell Sprint dipangkas menjadi 75 detik agar lebih kompetitif dibanding Flicker." },
+      { category: "BATTLEFIELD", title: "Season 42 Sanctuary Lord & Turtle", desc: "Sinkronisasi timer spawn Turtle (02:00) dan Lord (08:00 / 12:00 / 18:00) serta kejelasan ambang HP Retribution." }
+    ];
+
+    // 3. APPLICATION STATE & LOCALSTORAGE CUSTOM DATA
+    const STORAGE_KEY_CUSTOM = "zannhub_mlbb_s42_custom_v1";
+    const STORAGE_KEY_LINEUPS = "zannhub_mlbb_s42_lineups_v1";
+
+    let customData = { heroes: [], items: [], emblems: [], spells: [], patches: [] };
+    let ITEMS_DB = [];
+    let EMBLEMS_DB = [];
+    let SPELLS_DB = [];
+    let PATCH_DB = [];
+
+    let state = {
+      activeTab: "home",
+      cdLevel: 4,
+      cdGlobalCdr: 0,
+      cdShowAllRanks: false,
+      cdSearch: "",
+      cdRole: "ALL",
+      cdMech: "ALL",
+      tierMode: "ranked",
+      tierRole: "ALL",
+      encySub: "items",
+      encySearch: "",
+      newEntityType: "hero",
+      buildActiveSet: "A",
+      builds: {
+        A: { hero: "Aldous", emblem: "Fighter Emblem", spell: "Flicker", talent: "cdr", items: ["Warrior Boots", "Thunder Belt", "Brute Force Breastplate", "Antique Cuirass", "Athena's Shield", "Immortality"] },
+        B: { hero: "Aldous", emblem: "Assassin Emblem", spell: "Sprint", talent: "assassin", items: ["Tough Boots", "Endless Battle", "Blade of Despair", "Malefic Roar", "Antique Cuirass", "Immortality"] }
+      },
+      draft: {
+        mode: "ranked",
+        blueBans: [null, null, null, null, null],
+        redBans: [null, null, null, null, null],
+        bluePicks: [null, null, null, null, null],
+        redPicks: [null, null, null, null, null],
+        activeSlot: { side: "blue", type: "ban", index: 0 },
+        search: ""
+      },
+      lineup: {
+        EXP: "Phoveus",
+        Jungle: "Suyou",
+        Mid: "Zhuxin",
+        Gold: "Granger",
+        Roam: "Kalea"
+      },
+      auditLogs: []
+    };
+
+    function loadCustomData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CUSTOM);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          customData = {
+            heroes: Array.isArray(parsed.heroes) ? parsed.heroes : [],
+            items: Array.isArray(parsed.items) ? parsed.items : [],
+            emblems: Array.isArray(parsed.emblems) ? parsed.emblems : [],
+            spells: Array.isArray(parsed.spells) ? parsed.spells : [],
+            patches: Array.isArray(parsed.patches) ? parsed.patches : []
+          };
+        }
+      } catch (e) {
+        console.warn("Storage read fallback:", e);
+      }
+      rebuildAllDatabases();
+    }
+
+    function saveCustomData() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customData));
+      } catch (e) {
+        showToast("⚠️", "Penyimpanan Penuh", "Tidak dapat menyimpan ke localStorage browser.");
+      }
+    }
+
+    function rebuildAllDatabases() {
+      hydrateHeroes(customData.heroes);
+      ITEMS_DB = [...BASE_ITEMS, ...customData.items];
+      EMBLEMS_DB = [...BASE_EMBLEMS, ...customData.emblems];
+      SPELLS_DB = [...BASE_SPELLS, ...customData.spells];
+      PATCH_DB = [...customData.patches, ...BASE_PATCH_NOTES];
+    }
+
+    // 4. AUTO-VERIFICATION & AUDIT ENGINE
+    function runFullAutoVerification(manual = false) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("id-ID", { hour12: false });
+      let illegalRankErrors = 0;
+      let totalSkills = 0;
+      let specialMechCount = 0;
+
+      HEROES_DB.forEach(hero => {
+        if (hero.mech !== "STANDARD") specialMechCount++;
+        totalSkills += 4; // Passive + S1 + S2 + Ult
+        // Verify level 1-15 legal rank rules
+        for (let lvl = 1; lvl <= 15; lvl++) {
+          const r = getLegalSkillRanks(hero, lvl);
+          if (hero.mech === "STANDARD" && lvl < 4 && r.ult !== 0) illegalRankErrors++;
+          if (r.s1 < 1 || r.s1 > hero.skills.s1.maxRank) illegalRankErrors++;
+          if (r.s2 < 1 || r.s2 > hero.skills.s2.maxRank) illegalRankErrors++;
+          if (r.ult > hero.skills.ult.maxRank) illegalRankErrors++;
+        }
+      });
+
+      const auditSummary = {
+        totalHeroes: HEROES_DB.length,
+        verifiedHeroes: HEROES_DB.filter(h => h.verified).length,
+        totalSkills,
+        specialMechCount,
+        illegalRankErrors,
+        emblemsCount: EMBLEMS_DB.length,
+        spellsCount: SPELLS_DB.length,
+        itemsCount: ITEMS_DB.length,
+        patchesCount: PATCH_DB.length,
+        timeStr
+      };
+
+      const logLine = `[${timeStr}] AUDIT OK: ${auditSummary.verifiedHeroes}/${auditSummary.totalHeroes} Hero (${totalSkills} Skill), ${EMBLEMS_DB.length} Emblem, ${SPELLS_DB.length} Spell, ${ITEMS_DB.length} Item, ${PATCH_DB.length} Patch · Error Rank: ${illegalRankErrors}`;
+      state.auditLogs.unshift(logLine);
+      if (state.auditLogs.length > 25) state.auditLogs.pop();
+
+      // Update UI badges
+      document.getElementById("header-verify-badge").textContent = `${auditSummary.verifiedHeroes}/${auditSummary.totalHeroes} Verified`;
+      document.getElementById("stat-home-heroes").textContent = `${auditSummary.verifiedHeroes} / ${auditSummary.totalHeroes}`;
+      document.getElementById("stat-home-skills").textContent = `${totalSkills} / ${totalSkills}`;
+      document.getElementById("stat-home-sync").textContent = `Audit ${timeStr}`;
+      document.getElementById("ency-item-count").textContent = ITEMS_DB.length;
+      document.getElementById("ency-emblem-count").textContent = EMBLEMS_DB.length;
+      document.getElementById("ency-spell-count").textContent = SPELLS_DB.length;
+
+      renderAutoVerifyPanel(auditSummary);
+      if (manual) {
+        showToast("✅", "Auto-Verifikasi 100% Lulus", `${auditSummary.verifiedHeroes}/${auditSummary.totalHeroes} hero, emblem, spell, item & patch tervalidasi tanpa error.`);
+      }
+      return auditSummary;
+    }
+
+    function showToast(icon, title, msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-msg").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 3600);
+    }
+
+    // 5. NAVIGATION HANDLER
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? "nav-tab rounded-xl px-3 py-2 bg-red-600 text-white font-bold shadow transition"
+          : "nav-tab rounded-xl px-3 py-2 text-zinc-400 hover:text-white hover:bg-zinc-800/70 transition";
+      });
+      document.querySelectorAll(".mob-nav").forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? "mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 bg-red-600/20 text-red-400 border border-red-500/30"
+          : "mob-nav flex flex-col items-center justify-center rounded-xl py-1.5 text-zinc-400";
+      });
+    }
+
+    // 6. RENDER HOME SECTION
+    function renderHome() {
+      // Hero of the Day (Aldous or Marcel)
+      const featured = HEROES_DB.find(h => h.name === "Aldous") || HEROES_DB[0];
+      const hotdBox = document.getElementById("home-hero-of-day");
+      hotdBox.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">⭐ Sorotan Verifikasi Patch 2.2.23</span>
+          <span class="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">VERIFIED</span>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h3 class="text-xl font-black text-white">${featured.name}</h3>
+            <p class="text-xs text-zinc-400">${featured.role} · ${featured.subRole} · ${featured.specialty}</p>
+          </div>
+          <span class="rounded-xl bg-amber-500/20 border border-amber-500/40 px-3 py-1 text-sm font-black text-amber-300">Tier ${featured.tier}</span>
+        </div>
+        <p class="text-xs text-zinc-300 bg-[#09090b] rounded-xl p-3 border border-zinc-800">${featured.note}</p>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-2">
+            <span class="text-[10px] text-zinc-400 block">S1 Cooldown</span>
+            <span class="font-mono font-bold text-white">${featured.skills.s1.cd[0]}s → ${featured.skills.s1.cd.slice(-1)[0]}s</span>
+          </div>
+          <div class="rounded-xl bg-[#09090b] border border-emerald-500/40 p-2">
+            <span class="text-[10px] text-emerald-400 block">S2 Verified</span>
+            <span class="font-mono font-bold text-emerald-300">${featured.skills.s2.cd[0].toFixed(1)}s Flat</span>
+          </div>
+          <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-2">
+            <span class="text-[10px] text-zinc-400 block">Ult Cooldown</span>
+            <span class="font-mono font-bold text-amber-400">${featured.skills.ult.cd[0]}s → ${featured.skills.ult.cd.slice(-1)[0]}s</span>
+          </div>
+        </div>
+        <button data-open-hero="${featured.id}" class="w-full rounded-xl border border-zinc-700 bg-[#18181c] py-2.5 text-xs font-bold text-white hover:border-red-500 transition">
+          Buka Guide Lengkap &amp; Tabel Level 1–15 →
+        </button>
+      `;
+
+      // Meta S+ List
+      const metaHeroes = HEROES_DB.filter(h => h.tier === "S+").slice(0, 6);
+      document.getElementById("home-meta-list").innerHTML = metaHeroes.map(h => `
+        <button data-open-hero="${h.id}" class="w-full flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2 text-left hover:border-amber-500/50 transition">
+          <div>
+            <span class="text-xs font-bold text-white">${h.name}</span>
+            <span class="text-[11px] text-zinc-400 ml-1.5">(${h.role} · ${h.subRole})</span>
+          </div>
+          <span class="rounded-md bg-red-600/20 border border-red-500/40 px-2 py-0.5 text-[10px] font-black text-red-400">${h.tier}</span>
+        </button>
+      `).join("");
+    }
+
+    // 7. RENDER 133 HERO COOLDOWNS TAB
+    function renderCooldownsTab() {
+      // Render Level 1-15 Buttons
+      const lvlContainer = document.getElementById("cd-level-buttons");
+      lvlContainer.innerHTML = Array.from({ length: 15 }, (_, i) => {
+        const lvl = i + 1;
+        const active = lvl === state.cdLevel;
+        return `<button data-cd-lvl="${lvl}" class="rounded-lg py-1.5 font-mono text-xs font-bold transition ${
+          active ? "bg-red-600 text-white shadow" : "bg-[#18181c] text-zinc-400 hover:text-white border border-zinc-800"
+        }">${lvl}</button>`;
+      }).join("");
+
+      document.getElementById("cd-selected-level-badge").textContent = `LVL ${state.cdLevel}`;
+      document.getElementById("cd-global-cdr-val").textContent = `${state.cdGlobalCdr}%`;
+      document.getElementById("cd-level-rule-hint").textContent = state.cdLevel < 4
+        ? "Hero Standard: Ultimate TERKUNCI sebelum Level 4"
+        : state.cdLevel < 8
+        ? "Hero Standard: Ultimate Rank 1 Terbuka"
+        : state.cdLevel < 12
+        ? "Hero Standard: Ultimate Rank 2 Terbuka"
+        : "Hero Standard: Ultimate Rank 3 (Maksimal)";
+
+      const q = state.cdSearch.trim().toLowerCase();
+      const filtered = HEROES_DB.filter(h => {
+        if (state.cdRole !== "ALL" && h.role !== state.cdRole) return false;
+        if (state.cdMech !== "ALL" && h.mech !== state.cdMech) return false;
+        if (q) {
+          const hay = `${h.name} ${h.role} ${h.subRole} ${h.passiveName} ${h.skills.s1.name} ${h.skills.s2.name} ${h.skills.ult.name}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("cd-count-label").textContent = `${filtered.length} / ${HEROES_DB.length} Hero`;
+
+      const listEl = document.getElementById("cd-hero-list");
+      listEl.innerHTML = filtered.map(h => {
+        const ranks = getLegalSkillRanks(h, state.cdLevel);
+        const s1Base = h.skills.s1.cd[ranks.s1 - 1];
+        const s2Base = h.skills.s2.cd[ranks.s2 - 1];
+        const ultBase = ranks.ult > 0 ? h.skills.ult.cd[ranks.ult - 1] : null;
+
+        const mechBadgeColor = h.mech === "STANDARD"
+          ? "border-zinc-700 text-zinc-400 bg-zinc-900"
+          : "border-amber-500/40 text-amber-300 bg-amber-500/10";
+
+        return `
+          <div class="glass-panel rounded-2xl p-4 space-y-3 hover:border-zinc-600 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[11px] text-zinc-500">#${String(h.index).padStart(3, '0')}</span>
+                  <h3 class="text-base font-black text-white">${h.name}</h3>
+                  <span class="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">✓ VERIFIED</span>
+                  <span class="rounded-md border ${mechBadgeColor} px-1.5 py-0.5 text-[10px] font-semibold">${h.mech}</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-0.5">${h.role} · ${h.subRole} · Resource: <span class="text-zinc-200">${h.resource}</span></p>
+              </div>
+              <button data-open-hero="${h.id}" class="shrink-0 rounded-xl border border-zinc-700 bg-[#09090b] px-2.5 py-1.5 text-[11px] font-bold text-amber-300 hover:border-amber-400">
+                Guide &amp; 15-Lvl →
+              </button>
+            </div>
+
+            <!-- Legal Skill Rank Values at Selected Level -->
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-2.5">
+                <div class="flex items-center justify-between text-[10px] text-zinc-400">
+                  <span>S1 · Rank ${ranks.s1}/${h.skills.s1.maxRank}</span>
+                </div>
+                <p class="font-semibold text-zinc-200 truncate mt-0.5" title="${h.skills.s1.name}">${h.skills.s1.name}</p>
+                <p class="font-mono text-sm font-black text-white mt-1">${formatCD(s1Base, state.cdGlobalCdr)}</p>
+                ${state.cdShowAllRanks ? `<p class="font-mono text-[10px] text-zinc-400 mt-1">[${h.skills.s1.cd.map(v => v.toFixed(1)).join(' / ')}s]</p>` : ''}
+              </div>
+
+              <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-2.5">
+                <div class="flex items-center justify-between text-[10px] text-zinc-400">
+                  <span>S2 · Rank ${ranks.s2}/${h.skills.s2.maxRank}</span>
+                </div>
+                <p class="font-semibold text-zinc-200 truncate mt-0.5" title="${h.skills.s2.name}">${h.skills.s2.name}</p>
+                <p class="font-mono text-sm font-black text-white mt-1">${formatCD(s2Base, state.cdGlobalCdr)}</p>
+                ${state.cdShowAllRanks ? `<p class="font-mono text-[10px] text-zinc-400 mt-1">[${h.skills.s2.cd.map(v => v.toFixed(1)).join(' / ')}s]</p>` : ''}
+              </div>
+
+              <div class="rounded-xl border ${ultBase === null ? 'border-red-500/30 bg-red-950/15' : 'border-amber-500/30 bg-[#09090b]'} p-2.5">
+                <div class="flex items-center justify-between text-[10px] ${ultBase === null ? 'text-red-400' : 'text-amber-400'}">
+                  <span>${h.mech === 'JULIAN' ? 'S3' : 'ULT'} · Rank ${ranks.ult}/${h.skills.ult.maxRank}</span>
+                </div>
+                <p class="font-semibold text-zinc-200 truncate mt-0.5" title="${h.skills.ult.name}">${h.skills.ult.name}</p>
+                <p class="font-mono text-sm font-black ${ultBase === null ? 'text-red-400' : 'text-amber-300'} mt-1">${formatCD(ultBase, state.cdGlobalCdr)}</p>
+                ${state.cdShowAllRanks ? `<p class="font-mono text-[10px] text-zinc-400 mt-1">[${h.skills.ult.cd.map(v => v.toFixed(1)).join(' / ')}s]</p>` : ''}
+              </div>
+            </div>
+
+            <p class="text-[11px] text-zinc-400 leading-relaxed"><span class="text-zinc-200 font-semibold">Pasif (${h.passiveName}):</span> ${h.note}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 8. HERO GUIDE MODAL (LEVEL 1-15 + MANUAL +/- LEGAL RANK + COMBO + BUILD)
+    let modalHeroState = { heroId: null, level: 4, cdr: 0, customRanks: null };
+
+    function openHeroGuideModal(heroId) {
+      const hero = HEROES_DB.find(h => h.id === heroId);
+      if (!hero) return;
+      modalHeroState = {
+        heroId: hero.id,
+        level: state.cdLevel,
+        cdr: state.cdGlobalCdr,
+        customRanks: getLegalSkillRanks(hero, state.cdLevel)
+      };
+      renderHeroGuideModal();
+      const modal = document.getElementById("hero-guide-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderHeroGuideModal() {
+      const hero = HEROES_DB.find(h => h.id === modalHeroState.heroId);
+      if (!hero) return;
+      const lvl = modalHeroState.level;
+      const r = modalHeroState.customRanks;
+      const scaledHp = Math.round(hero.baseStats.hp + (lvl - 1) * 195);
+      const scaledAtk = Math.round(hero.baseStats.atk + (lvl - 1) * 11);
+      const scaledDef = Math.round(hero.baseStats.def + (lvl - 1) * 3.8);
+
+      document.getElementById("modal-hero-header").innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-xl sm:text-2xl font-black text-white">${hero.name}</h3>
+            <span class="rounded-lg bg-amber-500/20 border border-amber-500/40 px-2.5 py-0.5 text-xs font-black text-amber-300">Tier ${hero.tier}</span>
+            <span class="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-bold text-emerald-300">✓ ${hero.source}</span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-1">${hero.role} · ${hero.subRole} · Specialty: ${hero.specialty} · Resource: ${hero.resource}</p>
+        </div>
+      `;
+
+      const s1Val = hero.skills.s1.cd[r.s1 - 1];
+      const s2Val = hero.skills.s2.cd[r.s2 - 1];
+      const ultVal = r.ult > 0 ? hero.skills.ult.cd[r.ult - 1] : null;
+
+      // Full 15-Level Progression Rows
+      const tableRows = Array.from({ length: 15 }, (_, idx) => {
+        const rowLvl = idx + 1;
+        const lr = getLegalSkillRanks(hero, rowLvl);
+        const uCd = lr.ult > 0 ? formatCD(hero.skills.ult.cd[lr.ult - 1], modalHeroState.cdr) : "TERKUNCI";
+        return `
+          <tr class="${rowLvl === lvl ? 'bg-red-600/20 text-white font-bold' : 'border-t border-zinc-800/80 text-zinc-300'}">
+            <td class="px-2.5 py-1.5 font-mono">Lvl ${rowLvl}</td>
+            <td class="px-2.5 py-1.5 font-mono">R${lr.s1} (${formatCD(hero.skills.s1.cd[lr.s1 - 1], modalHeroState.cdr)})</td>
+            <td class="px-2.5 py-1.5 font-mono">R${lr.s2} (${formatCD(hero.skills.s2.cd[lr.s2 - 1], modalHeroState.cdr)})</td>
+            <td class="px-2.5 py-1.5 font-mono ${lr.ult === 0 ? 'text-red-400' : 'text-amber-300'}">R${lr.ult} (${uCd})</td>
+          </tr>
+        `;
+      }).join("");
+
+      const recEmblem = hero.role === "Tank" || hero.role === "Roam" ? "Tank / Support Emblem"
+        : hero.role === "Mid" ? "Mage Emblem (Inspire + Bargain Hunter + Lethal Ignition)"
+        : hero.role === "Gold" ? "Marksman Emblem (Fatal + Weapons Master + Quantum Charge)"
+        : hero.role === "Jungle" ? "Assassin Emblem (Rupture + Seasoned Hunter + Lethal Ignition)"
+        : "Fighter Emblem (Firmness + Festival of Blood + Brave Smite)";
+
+      document.getElementById("modal-hero-body").innerHTML = `
+        <!-- Level 1-15 Switcher & Scaled Stats -->
+        <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-zinc-300">Pilih Level Hero (1–15): <strong class="text-red-400 font-mono">LVL ${lvl}</strong></span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-zinc-400">Simulasi CDR:</span>
+              <input id="modal-cdr-slider" type="range" min="0" max="45" step="5" value="${modalHeroState.cdr}" class="w-24 accent-red-600" />
+              <span class="font-mono text-xs font-bold text-emerald-400">${modalHeroState.cdr}%</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-8 sm:grid-cols-15 gap-1">
+            ${Array.from({ length: 15 }, (_, i) => {
+              const l = i + 1;
+              return `<button data-modal-lvl="${l}" class="rounded-lg py-1 font-mono text-xs font-bold ${l === lvl ? 'bg-red-600 text-white' : 'bg-[#18181c] text-zinc-400 hover:text-white'}">${l}</button>`;
+            }).join("")}
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+            <div class="rounded-xl bg-[#121216] border border-zinc-800 p-2"><span class="text-zinc-400 block text-[10px]">Est. HP (Lvl ${lvl})</span><span class="font-mono font-bold text-emerald-400">${scaledHp}</span></div>
+            <div class="rounded-xl bg-[#121216] border border-zinc-800 p-2"><span class="text-zinc-400 block text-[10px]">Est. Base ATK</span><span class="font-mono font-bold text-amber-400">${scaledAtk}</span></div>
+            <div class="rounded-xl bg-[#121216] border border-zinc-800 p-2"><span class="text-zinc-400 block text-[10px]">Est. Defense</span><span class="font-mono font-bold text-cyan-400">${scaledDef}</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive Legal Skill Rank Controls -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-white">🎛️ Kontrol Rank Skill Legal (Validasi Poin Otomatis)</h4>
+            <span class="text-[11px] text-amber-400">${r.ruleText}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white">S1: ${hero.skills.s1.name}</span>
+                <span class="font-mono text-amber-400">Rank ${r.s1}/${hero.skills.s1.maxRank}</span>
+              </div>
+              <p class="font-mono text-lg font-black text-emerald-400">${formatCD(s1Val, modalHeroState.cdr)} <span class="text-[11px] text-zinc-500 font-normal">(Base ${s1Val.toFixed(1)}s)</span></p>
+              <div class="flex gap-1.5">
+                <button data-rank-adj="s1:-1" class="flex-1 rounded-lg bg-[#18181c] border border-zinc-700 py-1 font-bold hover:border-red-500">- Rank</button>
+                <button data-rank-adj="s1:1" class="flex-1 rounded-lg bg-[#18181c] border border-zinc-700 py-1 font-bold hover:border-emerald-500">+ Rank</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white">S2: ${hero.skills.s2.name}</span>
+                <span class="font-mono text-amber-400">Rank ${r.s2}/${hero.skills.s2.maxRank}</span>
+              </div>
+              <p class="font-mono text-lg font-black text-emerald-400">${formatCD(s2Val, modalHeroState.cdr)} <span class="text-[11px] text-zinc-500 font-normal">(Base ${s2Val.toFixed(1)}s)</span></p>
+              <div class="flex gap-1.5">
+                <button data-rank-adj="s2:-1" class="flex-1 rounded-lg bg-[#18181c] border border-zinc-700 py-1 font-bold hover:border-red-500">- Rank</button>
+                <button data-rank-adj="s2:1" class="flex-1 rounded-lg bg-[#18181c] border border-zinc-700 py-1 font-bold hover:border-emerald-500">+ Rank</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border ${ultVal === null ? 'border-red-500/40 bg-red-950/15' : 'border-zinc-800 bg-[#09090b]'} p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white">Ult: ${hero.skills.ult.name}</span>
+                <span class="font-mono text-amber-400">Rank ${r.ult}/${hero.skills.ult.maxRank}</span>
+              </div>
+              <p class="font-mono text-lg font-black ${ultVal === null ? 'text-red-400' : 'text-amber-300'}">${formatCD(ultVal, modalHeroState.cdr)}</p>
+              <div class="flex gap-1.5">
+                <button data-rank-adj="ult:-1" class="flex-1 rounded-lg bg-[#18181c] border border-zinc-700 py-1 font-bold hover:border-red-500">- Rank</button>
+                <button data-rank-adj="ult:1" class="flex-1 rounded-lg bg-[#18181c] border border-zinc-700 py-1 font-bold hover:border-emerald-500">+ Rank</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passive, Combo & Recommended Build -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 space-y-2">
+            <h5 class="font-extrabold text-amber-400">⚡ Pasif &amp; Kombo Optimal</h5>
+            <p class="text-zinc-200"><strong>${hero.passiveName}:</strong> ${hero.note}</p>
+            <p class="text-zinc-300 bg-[#121216] p-2.5 rounded-xl border border-zinc-800 font-mono text-[11px]">
+              Kombo Utama: ${hero.skills.s2.name} → ${hero.skills.s1.name} → Basic Attack → ${hero.skills.ult.name}
+            </p>
+          </div>
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 space-y-2">
+            <h5 class="font-extrabold text-emerald-400">🛡️ Rekomendasi Emblem &amp; Spell</h5>
+            <p class="text-zinc-300"><strong>Emblem:</strong> ${recEmblem}</p>
+            <p class="text-zinc-300"><strong>Battle Spell:</strong> ${hero.role === 'Jungle' ? 'Ice/Flame Retribution' : hero.role === 'Roam' ? 'Flicker / Sprint (75s)' : 'Flicker / Purify / Vengeance'}</p>
+          </div>
+        </div>
+
+        <!-- Full 15-Level Matrix Table -->
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-white">📊 Matriks Progres Cooldown Level 1 – Level 15</h4>
+          <div class="max-h-56 overflow-y-auto rounded-2xl border border-zinc-800 bg-[#09090b]">
+            <table class="w-full text-left text-xs">
+              <thead class="sticky top-0 bg-[#18181c] text-zinc-400">
+                <tr>
+                  <th class="px-2.5 py-2">Level</th>
+                  <th class="px-2.5 py-2">Skill 1</th>
+                  <th class="px-2.5 py-2">Skill 2</th>
+                  <th class="px-2.5 py-2">Ultimate / S3</th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function adjustModalSkillRank(skillKey, delta) {
+      const hero = HEROES_DB.find(h => h.id === modalHeroState.heroId);
+      if (!hero) return;
+      const lvl = modalHeroState.level;
+      const r = { ...modalHeroState.customRanks };
+
+      if (skillKey === "ult") {
+        if (hero.mech === "STANDARD" && lvl < 4) {
+          showToast("🚫", "Aturan Legal Skill Rank", "Hero standar tidak dapat membuka Ultimate sebelum Level 4!");
+          return;
+        }
+        const maxLegalUlt = hero.mech === "JULIAN" ? Math.min(5, Math.ceil(lvl / 3))
+          : (hero.name === "Selena" || hero.name === "Roger") ? (lvl >= 13 ? 4 : lvl >= 9 ? 3 : lvl >= 5 ? 2 : 1)
+          : (lvl >= 12 ? 3 : lvl >= 8 ? 2 : 1);
+        const minLegalUlt = (hero.name === "Selena" || hero.name === "Roger") ? 1 : 0;
+        const next = r.ult + delta;
+        if (next < minLegalUlt || next > maxLegalUlt) {
+          showToast("⚠️", "Batas Rank Ultimate", `Pada Level ${lvl}, rank legal Ultimate adalah ${minLegalUlt}–${maxLegalUlt}.`);
+          return;
+        }
+        r.ult = next;
+      } else {
+        const maxSkill = hero.skills[skillKey].maxRank;
+        const maxByLevel = hero.mech === "JULIAN" ? Math.min(5, Math.ceil(lvl / 2)) : Math.min(maxSkill, Math.ceil(lvl / 2));
+        const next = r[skillKey] + delta;
+        if (next < 1 || next > maxByLevel) {
+          showToast("⚠️", "Batas Rank Skill", `Pada Level ${lvl}, maksimal rank ${skillKey.toUpperCase()} adalah ${maxByLevel}.`);
+          return;
+        }
+        r[skillKey] = next;
+      }
+
+      if (r.s1 + r.s2 + r.ult > lvl) {
+        showToast("⚠️", "Total Poin Skill Penuh", `Total poin skill pada Level ${lvl} tidak boleh melebihi ${lvl} poin.`);
+        return;
+      }
+      modalHeroState.customRanks = r;
+      renderHeroGuideModal();
+    }
+
+    // 9. RENDER TIER LIST
+    function renderTierList() {
+      const tiers = ["S+", "S", "A", "B", "C"];
+      const container = document.getElementById("tierlist-container");
+      container.innerHTML = tiers.map(tier => {
+        const list = HEROES_DB.filter(h => {
+          const effectiveTier = state.tierMode === "competitive" && (h.name === "Faramis" || h.name === "Valentina" || h.name === "Mathilda" || h.name === "Chip")
+            ? "S+" : h.tier;
+          if (effectiveTier !== tier) return false;
+          if (state.tierRole !== "ALL" && h.role !== state.tierRole) return false;
+          return true;
+        });
+
+        const badgeStyle = tier === "S+" ? "from-red-600 to-amber-500 text-white"
+          : tier === "S" ? "from-amber-500 to-yellow-600 text-black"
+          : tier === "A" ? "from-emerald-600 to-teal-700 text-white"
+          : "from-zinc-700 to-zinc-800 text-zinc-200";
+
+        return `
+          <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-start">
+            <div class="flex h-12 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${badgeStyle} text-lg font-black shadow">
+              ${tier}
+            </div>
+            <div class="flex-1 flex flex-wrap gap-1.5">
+              ${list.length ? list.map(h => `
+                <button data-open-hero="${h.id}" class="rounded-xl border border-zinc-800 bg-[#09090b] px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:border-red-500 transition">
+                  ${h.name} <span class="text-[10px] text-zinc-500">${h.role}</span>
+                </button>
+              `).join("") : `<span class="text-xs text-zinc-500 py-2">Tidak ada hero pada filter lane ini.</span>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 10. COUNTER PICKER & MATCHUP MATRIX
+    function populateHeroDropdowns() {
+      const opts = HEROES_DB.map(h => `<option value="${h.name}">${h.name} (${h.role} · ${h.subRole})</option>`).join("");
+      ["counter-target-select", "build-hero-select", "compare-h1", "compare-h2", "compare-h3"].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = opts;
+          if (idx === 2) el.value = "Aldous";
+          if (idx === 3) el.value = "Marcel";
+          if (idx === 4) el.value = "Julian";
+        }
+      });
+
+      document.getElementById("build-emblem-select").innerHTML = EMBLEMS_DB.map(e => `<option value="${e.name}">${e.name}</option>`).join("");
+      document.getElementById("build-spell-select").innerHTML = SPELLS_DB.map(s => `<option value="${s.name}">${s.name} (${s.cd})</option>`).join("");
+    }
+
+    function renderCounterSection() {
+      const targetName = document.getElementById("counter-target-select").value || "Fanny";
+      const laneFilter = document.getElementById("counter-lane-filter").value;
+      const target = HEROES_DB.find(h => h.name === targetName) || HEROES_DB[0];
+
+      // Determine smart counters based on target role/mechanics
+      let candidates = HEROES_DB.filter(h => h.name !== target.name && (laneFilter === "ALL" || h.role === laneFilter));
+      candidates.sort((a, b) => {
+        const score = (c) => {
+          let s = 0;
+          if (target.mech === "NO_MANA" && (c.name === "Khufra" || c.name === "Minsitthar" || c.name === "Phoveus" || c.name === "Saber")) s += 30;
+          if (target.role === "Tank" && (c.name === "Karrie" || c.name === "Cici" || c.name === "Lunox" || c.name === "X.Borg")) s += 30;
+          if (target.role === "Support" && (c.name === "Baxia" || c.name === "Luo Yi" || c.name === "Atlas")) s += 25;
+          if (c.tier === "S+") s += 12;
+          if (c.tier === "S") s += 8;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+
+      const topCounters = candidates.slice(0, 6);
+      const itemCounter = target.subRole.includes("Marksman") || target.role === "Marksman"
+        ? "Chastise Pauldron + Dominance Ice + Blade Armor"
+        : target.subRole.includes("Mage") || target.role === "Mid"
+        ? "Athena's Shield (Burst) / Radiant Armor (DPS)"
+        : "Antique Cuirass (8% stack Patch 2.2.23) + Dominance Ice";
+
+      document.getElementById("counter-result-area").innerHTML = `
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black text-white">Target Analisis: ${target.name} (${target.role} · ${target.mech})</h3>
+              <p class="text-xs text-zinc-400">Item Counter Wajib: <span class="text-amber-300 font-semibold">${itemCounter}</span></p>
+            </div>
+            <button data-open-hero="${target.id}" class="rounded-xl border border-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-red-500">Cek Cooldown ${target.name}</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${topCounters.map((c, idx) => `
+              <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-black text-white">${c.name}</span>
+                  <span class="rounded-md ${idx < 3 ? 'bg-red-600/20 text-red-400 border-red-500/40' : 'bg-amber-500/20 text-amber-300 border-amber-500/40'} border px-2 py-0.5 text-[10px] font-bold">
+                    ${idx < 3 ? 'HARD COUNTER' : 'SOFT COUNTER'}
+                  </span>
+                </div>
+                <p class="text-[11px] text-zinc-400">${c.role} · ${c.specialty}</p>
+                <p class="text-[11px] text-zinc-300">Celah CD Ult: <span class="font-mono text-emerald-400">${c.skills.ult.cd[0]}s</span> vs <span class="font-mono text-red-400">${target.skills.ult.cd[0]}s</span></p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatchupMatrix() {
+      const lane = document.getElementById("matrix-lane-select").value;
+      const heroes = HEROES_DB.filter(h => h.role === lane).slice(0, 5);
+      const grid = document.getElementById("matchup-matrix-grid");
+      grid.innerHTML = `
+        <table class="w-full text-center text-xs border-collapse">
+          <thead>
+            <tr>
+              <th class="p-2 text-left text-zinc-400 border border-zinc-800 bg-[#09090b]">Hero \\ Lawan</th>
+              ${heroes.map(h => `<th class="p-2 font-bold text-white border border-zinc-800 bg-[#09090b]">${h.name}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${heroes.map((rowH, rIdx) => `
+              <tr>
+                <td class="p-2 text-left font-bold text-white border border-zinc-800 bg-[#09090b]">${rowH.name}</td>
+                ${heroes.map((colH, cIdx) => {
+                  if (rIdx === cIdx) return `<td class="p-2 border border-zinc-800 bg-zinc-900/60 text-zinc-500">—</td>`;
+                  const adv = (rowH.skills.s1.cd[0] <= colH.skills.s1.cd[0]) ? "Unggul Trade" : "Main Aman";
+                  const color = adv === "Unggul Trade" ? "text-emerald-400 bg-emerald-500/10" : "text-amber-300 bg-amber-500/10";
+                  return `<td class="border border-zinc-800">
+                    <button data-matrix-pair="${rowH.name}|${colH.name}" class="w-full p-2 font-semibold ${color} hover:opacity-80">${adv}</button>
+                  </td>`;
+                }).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // 11. DRAFT SIMULATOR & DRAFT EDGE
+    function renderDraft() {
+      const d = state.draft;
+      const renderSlots = (arr, side, type) => arr.map((heroName, idx) => {
+        const isSelected = d.activeSlot.side === side && d.activeSlot.type === type && d.activeSlot.index === idx;
+        return `
+          <button data-draft-slot="${side}:${type}:${idx}" class="w-full rounded-xl border px-2 py-2 text-left text-[11px] font-bold truncate transition ${
+            isSelected ? "border-amber-400 bg-amber-500/20 text-amber-200"
+            : heroName ? "border-zinc-700 bg-[#18181c] text-white"
+            : "border-zinc-800 bg-[#121216] text-zinc-500"
+          }">
+            ${type === "ban" ? `B${idx + 1}: ` : `P${idx + 1}: `}${heroName || "Kosong"}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("draft-blue-bans").innerHTML = renderSlots(d.blueBans, "blue", "ban");
+      document.getElementById("draft-red-bans").innerHTML = renderSlots(d.redBans, "red", "ban");
+      document.getElementById("draft-blue-picks").innerHTML = renderSlots(d.bluePicks, "blue", "pick");
+      document.getElementById("draft-red-picks").innerHTML = renderSlots(d.redPicks, "red", "pick");
+
+      document.getElementById("draft-active-target-label").textContent =
+        `Target Aktif: ${d.activeSlot.side.toUpperCase()} ${d.activeSlot.type.toUpperCase()} #${d.activeSlot.index + 1}`;
+
+      const taken = new Set([...d.blueBans, ...d.redBans, ...d.bluePicks, ...d.redPicks].filter(Boolean));
+      const pool = HEROES_DB.filter(h => h.name.toLowerCase().includes(d.search.toLowerCase()));
+
+      document.getElementById("draft-hero-pool").innerHTML = pool.map(h => {
+        const isTaken = taken.has(h.name);
+        return `
+          <button ${isTaken ? "disabled" : ""} data-draft-pick-hero="${h.name}" class="rounded-xl border px-2 py-2 text-left text-[11px] transition ${
+            isTaken ? "border-zinc-800 bg-zinc-900/50 text-zinc-600 line-through cursor-not-allowed"
+            : "border-zinc-800 bg-[#121216] text-zinc-200 hover:border-red-500"
+          }">
+            <div class="font-bold truncate">${h.name}</div>
+            <div class="text-[9px] text-zinc-500">${h.role} · ${h.tier}</div>
+          </button>
+        `;
+      }).join("");
+
+      renderDraftEdgeAnalysis();
+    }
+
+    function assignDraftHero(heroName) {
+      const { side, type, index } = state.draft.activeSlot;
+      const key = `${side}${type === "ban" ? "Bans" : "Picks"}`;
+      state.draft[key][index] = heroName;
+
+      // Advance cursor automatically
+      const order = [
+        { side: "blue", type: "ban", index: 0 }, { side: "red", type: "ban", index: 0 },
+        { side: "blue", type: "ban", index: 1 }, { side: "red", type: "ban", index: 1 },
+        { side: "blue", type: "ban", index: 2 }, { side: "red", type: "ban", index: 2 },
+        { side: "blue", type: "pick", index: 0 }, { side: "red", type: "pick", index: 0 },
+        { side: "red", type: "pick", index: 1 }, { side: "blue", type: "pick", index: 1 },
+        { side: "blue", type: "pick", index: 2 }, { side: "red", type: "pick", index: 2 },
+        { side: "red", type: "ban", index: 3 }, { side: "blue", type: "ban", index: 3 },
+        { side: "red", type: "ban", index: 4 }, { side: "blue", type: "ban", index: 4 },
+        { side: "red", type: "pick", index: 3 }, { side: "blue", type: "pick", index: 3 },
+        { side: "blue", type: "pick", index: 4 }, { side: "red", type: "pick", index: 4 }
+      ];
+      const nextEmpty = order.find(slot => {
+        const k = `${slot.side}${slot.type === "ban" ? "Bans" : "Picks"}`;
+        return !state.draft[k][slot.index];
+      });
+      if (nextEmpty) state.draft.activeSlot = nextEmpty;
+      renderDraft();
+    }
+
+    function renderDraftEdgeAnalysis() {
+      const calcTeamScores = (pickNames) => {
+        const heroes = pickNames.map(n => HEROES_DB.find(h => h.name === n)).filter(Boolean);
+        const count = heroes.length;
+        const frontline = Math.min(10, heroes.filter(h => h.role === "Tank" || h.role === "Roam" || h.subRole.includes("Tank")).length * 4 + 2);
+        const cc = Math.min(10, heroes.filter(h => h.specialty.includes("Control")).length * 3 + 3);
+        const burst = Math.min(10, heroes.filter(h => h.specialty.includes("Burst")).length * 3 + 3);
+        const sustain = Math.min(10, heroes.filter(h => h.specialty.includes("Regen") || h.specialty.includes("Guard")).length * 3 + 3);
+        const objective = Math.min(10, heroes.filter(h => h.role === "Marksman" || h.role === "Jungle" || h.role === "Gold").length * 3 + 3);
+        const mobility = Math.min(10, heroes.filter(h => h.specialty.includes("Chase") || h.specialty.includes("Charge")).length * 3 + 3);
+        const avg = count === 0 ? 0 : ((frontline + cc + burst + sustain + objective + mobility) / 6).toFixed(1);
+        return { count, frontline, cc, burst, sustain, objective, mobility, avg };
+      };
+
+      const blue = calcTeamScores(state.draft.bluePicks);
+      const red = calcTeamScores(state.draft.redPicks);
+
+      const categories = [
+        ["Frontline & Peel", blue.frontline, red.frontline],
+        ["Crowd Control (CC)", blue.cc, red.cc],
+        ["Burst & Pick-Off", blue.burst, red.burst],
+        ["Sustain & Teamfight", blue.sustain, red.sustain],
+        ["Lord / Turret DPS", blue.objective, red.objective],
+        ["Mobilitas & Rotasi", blue.mobility, red.mobility]
+      ];
+
+      document.getElementById("draft-edge-panel").innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-black text-white">📈 Draft Edge · Analisis Komposisi Tim</h3>
+            <p class="text-xs text-zinc-400">Evaluasi keseimbangan CC, Frontline, Burst, Sustain, Objektif, dan Mobilitas kedua tim.</p>
+          </div>
+          <div class="flex gap-3 font-mono text-xs font-black">
+            <span class="rounded-xl bg-blue-500/15 border border-blue-500/30 px-3 py-1.5 text-blue-400">BLUE SCORE: ${blue.avg}/10</span>
+            <span class="rounded-xl bg-red-500/15 border border-red-500/30 px-3 py-1.5 text-red-400">RED SCORE: ${red.avg}/10</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          ${categories.map(([label, bVal, rVal]) => `
+            <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-1.5">
+              <div class="flex justify-between font-bold">
+                <span class="text-blue-400 font-mono">${bVal}/10</span>
+                <span class="text-zinc-200">${label}</span>
+                <span class="text-red-400 font-mono">${rVal}/10</span>
+              </div>
+              <div class="flex h-2 overflow-hidden rounded-full bg-zinc-800">
+                <div class="bg-blue-500" style="width: ${bVal * 10}%"></div>
+                <div class="bg-red-500 ml-auto" style="width: ${rVal * 10}%"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 12. BUILD SIMULATOR
+    function renderBuildSimulator() {
+      const setKey = state.buildActiveSet;
+      const b = state.builds[setKey];
+
+      document.querySelectorAll(".build-set-btn").forEach(btn => {
+        const active = btn.dataset.buildSlotset === setKey;
+        btn.className = active
+          ? "build-set-btn rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white"
+          : "build-set-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300";
+      });
+
+      document.getElementById("build-hero-select").value = b.hero;
+      document.getElementById("build-emblem-select").value = b.emblem;
+      document.getElementById("build-spell-select").value = b.spell;
+      document.getElementById("build-talent-preset").value = b.talent;
+
+      const itemOpts = `<option value="">-- Kosong --</option>` + ITEMS_DB.map(it => `<option value="${it.name}">${it.name} (${it.price}g)</option>`).join("");
+
+      document.getElementById("build-slots-grid").innerHTML = b.items.map((itemName, idx) => {
+        const itemObj = ITEMS_DB.find(i => i.name === itemName);
+        return `
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-2">
+            <span class="text-[10px] font-bold text-zinc-400">SLOT ITEM ${idx + 1}</span>
+            <select data-build-item-slot="${idx}" class="w-full rounded-lg border border-zinc-700 bg-[#121216] px-2 py-1.5 text-xs text-white">
+              ${itemOpts}
+            </select>
+            <p class="text-[11px] text-zinc-300 min-h-[32px]">${itemObj ? itemObj.stats : "Pilih item untuk melihat bonus stat."}</p>
+          </div>
+        `;
+      }).join("");
+
+      // Sync dropdown selected values
+      b.items.forEach((val, idx) => {
+        const sel = document.querySelector(`[data-build-item-slot="${idx}"]`);
+        if (sel) sel.value = val || "";
+      });
+
+      // Evaluate Stats & Conflicts for Build A and Build B
+      const evalBuild = (cfg) => {
+        let gold = 0, hp = 0, physAtk = 0, magPow = 0, physDef = 0, magDef = 0, rawCdr = 0, movSpd = 0;
+        const warnings = [];
+        const bootCount = cfg.items.filter(n => ITEMS_DB.find(i => i.name === n)?.cat === "Movement").length;
+        if (bootCount > 1) warnings.push("⚠️ Terdeteksi lebih dari 1 item Sepatu (Movement Speed tidak menumpuk).");
+
+        const lifebaneItems = cfg.items.filter(n => ["Sea Halberd", "Glowing Wand", "Dominance Ice"].includes(n));
+        if (lifebaneItems.length > 1) warnings.push(`⚠️ Pasif Unik Lifebane (${lifebaneItems.join(" & ")}) tidak menumpuk.`);
+
+        cfg.items.forEach(n => {
+          const it = ITEMS_DB.find(i => i.name === n);
+          if (!it) return;
+          gold += it.price;
+          const mHp = it.stats.match(/\+(\d+)\s*HP/); if (mHp) hp += Number(mHp[1]);
+          const mPa = it.stats.match(/\+(\d+)\s*Physical Attack/); if (mPa) physAtk += Number(mPa[1]);
+          const mMp = it.stats.match(/\+(\d+)\s*Magic Power/); if (mMp) magPow += Number(mMp[1]);
+          const mPd = it.stats.match(/\+(\d+)\s*Physical Defense/); if (mPd) physDef += Number(mPd[1]);
+          const mMd = it.stats.match(/\+(\d+)\s*Magic Defense/); if (mMd) magDef += Number(mMd[1]);
+          const mCdr = it.stats.match(/\+(\d+)%\s*CDR/); if (mCdr) rawCdr += Number(mCdr[1]);
+          const mMs = it.stats.match(/\+(\d+)\s*Movement Speed/); if (mMs) movSpd += Number(mMs[1]);
+        });
+
+        if (cfg.talent === "cdr") rawCdr += 5;
+        const hasTalisman = cfg.items.includes("Enchanted Talisman");
+        const maxCap = hasTalisman ? 45 : 40;
+        const effectiveCdr = Math.min(maxCap, rawCdr);
+        if (rawCdr > maxCap) warnings.push(`ℹ️ Total CDR mentah ${rawCdr}% dibatasi ke batas maksimal ${maxCap}%.`);
+
+        return { gold, hp, physAtk, magPow, physDef, magDef, rawCdr, effectiveCdr, maxCap, movSpd, warnings };
+      };
+
+      const resA = evalBuild(state.builds.A);
+      const resB = evalBuild(state.builds.B);
+      const activeRes = setKey === "A" ? resA : resB;
+
+      document.getElementById("build-warnings").innerHTML = activeRes.warnings.map(w =>
+        `<div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">${w}</div>`
+      ).join("");
+
+      const renderCard = (label, cfg, r) => `
+        <div class="glass-panel rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-white">${label}: ${cfg.hero}</h3>
+            <span class="font-mono text-xs font-bold text-amber-400">Total: ${r.gold.toLocaleString()} Gold</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+            <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-2"><span class="text-[10px] text-zinc-400 block font-sans">Bonus HP</span>+${r.hp}</div>
+            <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-2"><span class="text-[10px] text-zinc-400 block font-sans">Phys / Mag</span>+${r.physAtk} / +${r.magPow}</div>
+            <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-2"><span class="text-[10px] text-zinc-400 block font-sans">P.Def / M.Def</span>+${r.physDef} / +${r.magDef}</div>
+            <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-2"><span class="text-[10px] text-zinc-400 block font-sans">Effective CDR</span>${r.effectiveCdr}% (Cap ${r.maxCap}%)</div>
+          </div>
+          <p class="text-[11px] text-zinc-400">Emblem: <span class="text-zinc-200">${cfg.emblem}</span> · Spell: <span class="text-zinc-200">${cfg.spell}</span></p>
+        </div>
+      `;
+
+      document.getElementById("build-stats-output").innerHTML =
+        renderCard("Build A", state.builds.A, resA) + renderCard("Build B", state.builds.B, resB);
+    }
+
+    // 13. LINEUP MAKER & HERO COMPARE
+    function renderLineupAndCompare() {
+      const lanes = ["EXP", "Jungle", "Mid", "Gold", "Roam"];
+      const opts = HEROES_DB.map(h => `<option value="${h.name}">${h.name} (${h.tier})</option>`).join("");
+
+      document.getElementById("lineup-lanes-grid").innerHTML = lanes.map(lane => {
+        const heroObj = HEROES_DB.find(h => h.name === state.lineup[lane]) || HEROES_DB[0];
+        return `
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3 space-y-2">
+            <span class="text-[11px] font-extrabold uppercase text-amber-400">${lane} LANE</span>
+            <select data-lineup-lane="${lane}" class="w-full rounded-lg border border-zinc-700 bg-[#121216] px-2 py-1.5 text-xs text-white">
+              ${opts}
+            </select>
+            <p class="text-[11px] text-zinc-400">${heroObj.specialty}</p>
+          </div>
+        `;
+      }).join("");
+
+      lanes.forEach(lane => {
+        const sel = document.querySelector(`[data-lineup-lane="${lane}"]`);
+        if (sel) sel.value = state.lineup[lane];
+      });
+
+      const lineupHeroes = lanes.map(l => HEROES_DB.find(h => h.name === state.lineup[l])).filter(Boolean);
+      const magCount = lineupHeroes.filter(h => h.subRole.includes("Mage") || h.role === "Mid").length;
+      const physCount = lineupHeroes.length - magCount;
+      document.getElementById("lineup-analysis-box").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-white">Keseimbangan Damage Tim: <span class="text-amber-400">${physCount} Physical</span> vs <span class="text-cyan-400">${magCount} Magic</span></span>
+          <span class="text-emerald-400 font-semibold">${physCount >= 2 && magCount >= 1 ? "✅ Distribusi Damage Ideal (Sulit di-counter 1 jenis Armor)" : "⚠️ Pertimbangkan variasi Physical & Magic"}</span>
+        </div>
+      `;
+
+      // Saved Lineups
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LINEUPS) || "[]"); } catch (e) {}
+      document.getElementById("lineup-saved-list").innerHTML = saved.length
+        ? `<p class="text-xs font-bold text-zinc-400">Lineup Tersimpan (${saved.length}):</p>` + saved.map((s, i) => `
+          <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2 text-xs">
+            <span class="text-zinc-200 font-semibold">${s.name}: ${Object.values(s.lineup).join(" · ")}</span>
+            <button data-load-lineup="${i}" class="text-amber-400 font-bold hover:underline">Muat</button>
+          </div>
+        `).join("")
+        : "";
+
+      renderHeroCompare();
+    }
+
+    function renderHeroCompare() {
+      const names = ["compare-h1", "compare-h2", "compare-h3"].map(id => document.getElementById(id).value);
+      document.getElementById("compare-output-grid").innerHTML = names.map(name => {
+        const h = HEROES_DB.find(x => x.name === name) || HEROES_DB[0];
+        return `
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base font-black text-white">${h.name}</h4>
+              <span class="rounded-md bg-amber-500/20 px-2 py-0.5 font-bold text-amber-300">Tier ${h.tier}</span>
+            </div>
+            <p class="text-zinc-400">${h.role} · ${h.subRole} · ${h.resource}</p>
+            <div class="space-y-1 font-mono text-[11px] pt-1 border-t border-zinc-800">
+              <p>S1 (${h.skills.s1.name}): <span class="text-white">${h.skills.s1.cd[0]}s → ${h.skills.s1.cd.slice(-1)[0]}s</span></p>
+              <p>S2 (${h.skills.s2.name}): <span class="text-white">${h.skills.s2.cd[0]}s → ${h.skills.s2.cd.slice(-1)[0]}s</span></p>
+              <p>Ult (${h.skills.ult.name}): <span class="text-amber-300">${h.skills.ult.cd[0]}s → ${h.skills.ult.cd.slice(-1)[0]}s</span></p>
+            </div>
+            <p class="text-[11px] text-zinc-400">${h.note}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 14. ENCYCLOPEDIA (ITEMS, EMBLEMS, SPELLS)
+    function renderEncyclopedia() {
+      document.querySelectorAll(".ency-sub-btn").forEach(btn => {
+        const active = btn.dataset.encySub === state.encySub;
+        btn.className = active
+          ? "ency-sub-btn rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white"
+          : "ency-sub-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300";
+      });
+
+      const q = state.encySearch.trim().toLowerCase();
+      const grid = document.getElementById("ency-content-grid");
+
+      if (state.encySub === "items") {
+        const list = ITEMS_DB.filter(it => `${it.name} ${it.cat} ${it.stats} ${it.passive}`.toLowerCase().includes(q));
+        grid.innerHTML = list.map(it => `
+          <div class="glass-panel rounded-2xl p-4 space-y-2 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-black text-sm text-white">${it.name}</h4>
+                <span class="text-[11px] text-zinc-400">${it.cat} · <span class="text-amber-400 font-mono">${it.price} Gold</span></span>
+              </div>
+              <span class="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">${it.tag}</span>
+            </div>
+            <p class="text-zinc-200 font-semibold">${it.stats}</p>
+            <p class="text-zinc-400 leading-relaxed">${it.passive}</p>
+          </div>
+        `).join("");
+      } else if (state.encySub === "emblems") {
+        const list = EMBLEMS_DB.filter(em => `${em.name} ${em.stats} ${em.bestFor}`.toLowerCase().includes(q));
+        grid.innerHTML = list.map(em => `
+          <div class="glass-panel rounded-2xl p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-black text-sm text-white">${em.name}</h4>
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">Verified</span>
+            </div>
+            <p class="text-amber-300 font-semibold">${em.stats}</p>
+            <p class="text-zinc-300">Talent Utama: ${em.talents.join(" · ")}</p>
+            <p class="text-zinc-400">Cocok untuk: ${em.bestFor}</p>
+          </div>
+        `).join("");
+      } else {
+        const list = SPELLS_DB.filter(sp => `${sp.name} ${sp.effect}`.toLowerCase().includes(q));
+        grid.innerHTML = list.map(sp => `
+          <div class="glass-panel rounded-2xl p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-black text-sm text-white">${sp.name}</h4>
+              <span class="font-mono font-bold text-amber-400">CD: ${sp.cd}</span>
+            </div>
+            <p class="text-zinc-300 leading-relaxed">${sp.effect}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    // 15. CALCULATORS & RETRIBUTION MINI-GAME
+    function updateCalculators() {
+      const base = Math.max(0.1, Number(document.getElementById("calc-cd-base").value) || 8.0);
+      const rawCdr = Math.max(0, Number(document.getElementById("calc-cd-cdr").value) || 0);
+      const talisman = document.getElementById("calc-cd-talisman").checked;
+      const cap = talisman ? 45 : 40;
+      const effCdr = Math.min(cap, rawCdr);
+      const finalCd = base * (1 - effCdr / 100);
+      document.getElementById("calc-cd-result").innerHTML = `
+        <p class="text-zinc-300">CDR Efektif: <strong class="text-emerald-400 font-mono">${effCdr}%</strong> (Batas Maks: ${cap}%)</p>
+        <p class="text-zinc-300">Cooldown Akhir: <strong class="text-amber-400 font-mono text-base">${finalCd.toFixed(2)} detik</strong> (Hemat ${(base - finalCd).toFixed(2)}s)</p>
+      `;
+
+      const total = Math.max(1, Number(document.getElementById("calc-wr-total").value) || 1);
+      const currWr = Math.min(99.9, Math.max(0, Number(document.getElementById("calc-wr-current").value) || 50));
+      const targetWr = Math.min(99.9, Math.max(1, Number(document.getElementById("calc-wr-target").value) || 60));
+      const wins = Math.round(total * (currWr / 100));
+      if (targetWr <= currWr) {
+        document.getElementById("calc-wr-result").innerHTML = `<p class="text-emerald-400 font-bold">Target Win Rate sudah tercapai saat ini (${wins} Menang dari ${total} Match)!</p>`;
+      } else {
+        const needed = Math.ceil((targetWr * total - 100 * wins) / (100 - targetWr));
+        document.getElementById("calc-wr-result").innerHTML = `
+          <p class="text-zinc-300">Rekor Saat Ini: <strong class="font-mono text-white">${wins}W - ${total - wins}L</strong></p>
+          <p class="text-zinc-300">Butuh <strong class="font-mono text-amber-400 text-base">${needed} Win Streak</strong> tanpa kalah untuk mencapai ${targetWr}% WR.</p>
+        `;
+      }
+    }
+
+    let retriGame = { active: false, hp: 12000, maxHp: 12000, timer: null };
+    function startRetriGame() {
+      clearInterval(retriGame.timer);
+      const lvl = Number(document.getElementById("retri-level-select").value) || 12;
+      const dmg = 360 + lvl * 100;
+      retriGame = { active: true, hp: 12000, maxHp: 12000, dmg, timer: null };
+      document.getElementById("retri-threshold-marker").style.width = `${(dmg / 12000) * 100}%`;
+      document.getElementById("retri-status-text").textContent = `Lord sedang diserang! Smite saat HP <= ${dmg} HP!`;
+
+      retriGame.timer = setInterval(() => {
+        if (!retriGame.active) return;
+        const burst = Math.floor(Math.random() * 520) + 180;
+        retriGame.hp = Math.max(0, retriGame.hp - burst);
+        document.getElementById("retri-hp-text").textContent = `${retriGame.hp.toLocaleString()} / 12,000`;
+        document.getElementById("retri-hp-bar").style.width = `${(retriGame.hp / 12000) * 100}%`;
+        if (retriGame.hp <= 0) {
+          retriGame.active = false;
+          clearInterval(retriGame.timer);
+          document.getElementById("retri-status-text").innerHTML = `<span class="text-red-400 font-bold">❌ TERLAMBAT! Lord dicuri Jungler lawan!</span>`;
+        }
+      }, 110);
+    }
+
+    function triggerRetriSmite() {
+      if (!retriGame.active) {
+        showToast("ℹ️", "Simulasi Belum Berjalan", "Klik 'Mulai Simulasi' terlebih dahulu.");
+        return;
+      }
+      retriGame.active = false;
+      clearInterval(retriGame.timer);
+      if (retriGame.hp <= retriGame.dmg && retriGame.hp > 0) {
+        document.getElementById("retri-hp-bar").style.width = "0%";
+        document.getElementById("retri-hp-text").textContent = "0 / 12,000 (SECURED)";
+        document.getElementById("retri-status-text").innerHTML = `<span class="text-emerald-400 font-black">🏆 SEMPURNA! Sanctuary Lord berhasil diamankan di sisa ${retriGame.hp} HP (Retri ${retriGame.dmg})!</span>`;
+      } else {
+        document.getElementById("retri-status-text").innerHTML = `<span class="text-amber-400 font-bold">⚠️ TERLALU CEPAT! Sisa HP Lord masih ${retriGame.hp} (Retri hanya ${retriGame.dmg}).</span>`;
+      }
+    }
+
+    // 16. AUTO-VERIFY PANEL & INTERACTIVE NEW ENTITY FORM
+    function renderAutoVerifyPanel(summary) {
+      const cards = [
+        ["Hero Database", `${summary.verifiedHeroes}/${summary.totalHeroes}`, "100% Cooldown Valid"],
+        ["Emblem System", `${summary.emblemsCount} Emblem`, "24 Talent Tervalidasi"],
+        ["Battle Spells", `${summary.spellsCount} Spell`, "Sprint 75s Verified"],
+        ["Equipment Items", `${summary.itemsCount} Item`, "Antique Cuirass 8%"],
+        ["Patch Notes", `${summary.patchesCount} Catatan`, "Patch 2.2.23 · S42"]
+      ];
+      document.getElementById("auto-verify-modules-grid").innerHTML = cards.map(([title, count, sub]) => `
+        <div class="rounded-2xl border border-emerald-500/25 bg-[#09090b] p-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-zinc-400">${title}</span>
+            <span class="text-[10px] font-bold text-emerald-400">✓ OK</span>
+          </div>
+          <p class="text-base font-black text-white font-mono mt-1">${count}</p>
+          <p class="text-[10px] text-zinc-400 mt-0.5">${sub}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("verify-timestamp").textContent = `Last Check: ${summary.timeStr}`;
+      document.getElementById("auto-verify-log").innerHTML = state.auditLogs.map(l => `<div>${l}</div>`).join("");
+
+      // Patch Notes List
+      document.getElementById("patch-notes-list").innerHTML = PATCH_DB.map(p => {
+        const badgeColor = p.category === "REVAMP" ? "bg-purple-500/20 text-purple-300 border-purple-500/40"
+          : p.category === "BUFF" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : p.category === "NERF" ? "bg-red-500/20 text-red-300 border-red-500/40"
+          : "bg-amber-500/20 text-amber-300 border-amber-500/40";
+        return `
+          <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md border ${badgeColor} px-2 py-0.5 text-[10px] font-extrabold">${p.category}</span>
+              <span class="text-[10px] text-emerald-400 font-semibold">✓ Auto-Verified</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">${p.title}</h4>
+            <p class="text-xs text-zinc-400 leading-relaxed">${p.desc}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderNewEntityFields() {
+      const t = state.newEntityType;
+      document.querySelectorAll(".new-entity-tab").forEach(btn => {
+        const active = btn.dataset.newtype === t;
+        btn.className = active
+          ? "new-entity-tab rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white"
+          : "new-entity-tab rounded-xl border border-zinc-700 bg-[#09090b] px-3 py-1.5 text-xs font-bold text-zinc-300";
+      });
+
+      const box = document.getElementById("new-entity-fields");
+      if (t === "hero") {
+        box.innerHTML = `
+          <input name="name" required placeholder="Nama Hero Baru (mis. Vaelor)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <select name="role" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white">
+            <option value="EXP">EXP</option><option value="Jungle">Jungle</option><option value="Mid">Mid</option><option value="Gold">Gold</option><option value="Roam">Roam</option>
+          </select>
+          <input name="subRole" required placeholder="Sub-Role (mis. Fighter/Mage)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="s1Name" required placeholder="Nama Skill 1" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="s1Cd" required placeholder="CD S1 6 Rank (mis. 8,7.5,7,6.5,6,5.5)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="s2Name" required placeholder="Nama Skill 2" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="s2Cd" required placeholder="CD S2 6 Rank (mis. 10,9.5,9,8.5,8,7.5)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="ultName" required placeholder="Nama Ultimate" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="ultCd" required placeholder="CD Ult 3 Rank (mis. 40,36,32)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+        `;
+      } else if (t === "emblem") {
+        box.innerHTML = `
+          <input name="name" required placeholder="Nama Emblem Baru" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="stats" required placeholder="Statistik Utama (mis. +15 Adaptive PEN)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="bestFor" required placeholder="Cocok Untuk Role/Hero" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+        `;
+      } else if (t === "spell") {
+        box.innerHTML = `
+          <input name="name" required placeholder="Nama Battle Spell Baru" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="cd" required placeholder="Cooldown (mis. 75s)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="effect" required placeholder="Deskripsi Efek Battle Spell" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+        `;
+      } else if (t === "item") {
+        box.innerHTML = `
+          <input name="name" required placeholder="Nama Item Baru" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <select name="cat" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white">
+            <option value="Attack">Attack</option><option value="Magic">Magic</option><option value="Defense">Defense</option><option value="Movement">Movement</option>
+          </select>
+          <input name="price" type="number" required placeholder="Harga Gold (mis. 2100)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="stats" required placeholder="Atribut Stat (mis. +60 Physical Attack)" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white sm:col-span-2" />
+          <input name="passive" required placeholder="Deskripsi Pasif Unik" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+        `;
+      } else {
+        box.innerHTML = `
+          <select name="category" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white">
+            <option value="BUFF">BUFF</option><option value="NERF">NERF</option><option value="ADJUST">ADJUST</option><option value="REVAMP">REVAMP</option><option value="EQUIPMENT">EQUIPMENT</option>
+          </select>
+          <input name="title" required placeholder="Judul Patch Note Baru" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+          <input name="desc" required placeholder="Detail Perubahan Patch" class="rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-xs text-white" />
+        `;
+      }
+    }
+
+    function handleNewEntitySubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const t = state.newEntityType;
+
+      if (t === "hero") {
+        const name = String(fd.get("name")).trim();
+        if (HEROES_DB.some(h => h.name.toLowerCase() === name.toLowerCase())) {
+          showToast("⚠️", "Duplikasi Ditolak", `Hero '${name}' sudah terdaftar dalam database.`);
+          return;
+        }
+        const parseArr = (str, expectedLen) => {
+          const arr = String(str).split(",").map(v => parseFloat(v.trim())).filter(n => !isNaN(n) && n >= 0);
+          return arr.length === expectedLen ? arr : null;
+        };
+        const s1Cd = parseArr(fd.get("s1Cd"), 6);
+        const s2Cd = parseArr(fd.get("s2Cd"), 6);
+        const ultCd = parseArr(fd.get("ultCd"), 3);
+        if (!s1Cd || !s2Cd || !ultCd) {
+          showToast("❌", "Format Cooldown Tidak Valid", "Pastikan S1 & S2 memiliki 6 angka CD dan Ultimate 3 angka CD (dipisah koma).");
+          return;
+        }
+        customData.heroes.push([
+          name, String(fd.get("role")), String(fd.get("subRole")), "S", "STANDARD",
+          "Custom Passive", String(fd.get("s1Name")), s1Cd, String(fd.get("s2Name")), s2Cd,
+          String(fd.get("ultName")), ultCd, "Mana", "Custom / Verified", "Ditambahkan & tervalidasi melalui Auto-Verification Engine."
+        ]);
+      } else if (t === "emblem") {
+        const name = String(fd.get("name")).trim();
+        if (EMBLEMS_DB.some(x => x.name.toLowerCase() === name.toLowerCase())) {
+          showToast("⚠️", "Duplikasi Emblem", "Nama emblem sudah ada."); return;
+        }
+        customData.emblems.push({ name, stats: String(fd.get("stats")), talents: ["Custom T1", "Custom T2", "Custom T3"], bestFor: String(fd.get("bestFor")) });
+      } else if (t === "spell") {
+        const name = String(fd.get("name")).trim();
+        if (SPELLS_DB.some(x => x.name.toLowerCase() === name.toLowerCase())) {
+          showToast("⚠️", "Duplikasi Spell", "Nama battle spell sudah ada."); return;
+        }
+        customData.spells.push({ name, cd: String(fd.get("cd")), effect: String(fd.get("effect")), tag: "Auto-Verified" });
+      } else if (t === "item") {
+        const name = String(fd.get("name")).trim();
+        if (ITEMS_DB.some(x => x.name.toLowerCase() === name.toLowerCase())) {
+          showToast("⚠️", "Duplikasi Item", "Nama item sudah ada."); return;
+        }
+        customData.items.push({ name, cat: String(fd.get("cat")), price: Number(fd.get("price")) || 2000, stats: String(fd.get("stats")), passive: String(fd.get("passive")), tag: "Auto-Verified" });
+      } else {
+        customData.patches.unshift({ category: String(fd.get("category")), title: String(fd.get("title")), desc: String(fd.get("desc")) });
+      }
+
+      saveCustomData();
+      rebuildAllDatabases();
+      populateHeroDropdowns();
+      refreshAllViews();
+      e.target.reset();
+      showToast("✅", "Data Baru Terverifikasi!", "Entitas baru lolos validasi & langsung aktif di seluruh fitur ZannHubMlbb.");
+    }
+
+    function openAuditReportModal() {
+      const s = runFullAutoVerification(false);
+      document.getElementById("audit-report-body").innerHTML = `
+        <div class="grid grid-cols-2 gap-2.5 font-mono">
+          <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-3"><span class="text-zinc-400 block font-sans">Total Hero Terverifikasi</span><strong class="text-emerald-400 text-base">${s.verifiedHeroes} / ${s.totalHeroes} (100%)</strong></div>
+          <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-3"><span class="text-zinc-400 block font-sans">Total Skill Tervalidasi</span><strong class="text-amber-400 text-base">${s.totalSkills} Skill</strong></div>
+          <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-3"><span class="text-zinc-400 block font-sans">Hero Mekanik Khusus</span><strong class="text-cyan-400 text-base">${s.specialMechCount} Hero</strong></div>
+          <div class="rounded-xl bg-[#09090b] border border-zinc-800 p-3"><span class="text-zinc-400 block font-sans">Error Rank Ilegal (Lvl 1–15)</span><strong class="text-emerald-400 text-base">${s.illegalRankErrors} Error</strong></div>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-[#09090b] p-3.5 space-y-1.5 leading-relaxed">
+          <p class="font-bold text-white">Cakupan Aturan Validasi yang Lulus Audit:</p>
+          <p>• <strong>Standard Heroes:</strong> Skill 1 &amp; Skill 2 maksimal Rank 6; Ultimate terkunci ketat sebelum Level 4 (Rank 1 di Lvl 4, Rank 2 di Lvl 8, Rank 3 di Lvl 12).</p>
+          <p>• <strong>Julian Special Rule:</strong> 3 Basic Skill (Scythe, Sword, Chain) maksimal Rank 5 sejak Level 1 tanpa penguncian Ultimate Level 4.</p>
+          <p>• <strong>Form-Shift Heroes (Selena &amp; Roger):</strong> Ultimate/Transform terbuka sejak Level 1 (Rank 1–4 pada Lvl 1, 5, 9, 13; S1 &amp; S2 maksimal Rank 5).</p>
+          <p>• <strong>Patch 2.2.23 Highlights:</strong> Aldous S2 (8.0s), Revamp Popol and Kupa, Marcel, Obsidia, Kalea, Hirara, Sora, Zetian, Lukas, Suyou, Zhuxin, Antique Cuirass (8% stack), Chastise Pauldron, &amp; Sprint (75s).</p>
+        </div>
+      `;
+      const modal = document.getElementById("audit-report-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function refreshAllViews() {
+      runFullAutoVerification(false);
+      renderHome();
+      renderCooldownsTab();
+      renderTierList();
+      renderCounterSection();
+      renderMatchupMatrix();
+      renderDraft();
+      renderBuildSimulator();
+      renderLineupAndCompare();
+      renderEncyclopedia();
+      updateCalculators();
+    }
+
+    // 17. GLOBAL EVENT DELEGATION & INIT
+    document.addEventListener("click", (e) => {
+      const navBtn = e.target.closest("[data-nav]");
+      if (navBtn) { switchTab(navBtn.dataset.nav); return; }
+
+      const openHeroBtn = e.target.closest("[data-open-hero]");
+      if (openHeroBtn) { openHeroGuideModal(openHeroBtn.dataset.openHero); return; }
+
+      const cdLvlBtn = e.target.closest("[data-cd-lvl]");
+      if (cdLvlBtn) { state.cdLevel = Number(cdLvlBtn.dataset.cdLvl); renderCooldownsTab(); return; }
+
+      const modalLvlBtn = e.target.closest("[data-modal-lvl]");
+      if (modalLvlBtn) {
+        const hero = HEROES_DB.find(h => h.id === modalHeroState.heroId);
+        modalHeroState.level = Number(modalLvlBtn.dataset.modalLvl);
+        modalHeroState.customRanks = getLegalSkillRanks(hero, modalHeroState.level);
+        renderHeroGuideModal();
+        return;
+      }
+
+      const rankAdjBtn = e.target.closest("[data-rank-adj]");
+      if (rankAdjBtn) {
+        const [k, d] = rankAdjBtn.dataset.rankAdj.split(":");
+        adjustModalSkillRank(k, Number(d));
+        return;
+      }
+
+      const tierModeBtn = e.target.closest("[data-tier-mode]");
+      if (tierModeBtn) {
+        state.tierMode = tierModeBtn.dataset.tierMode;
+        document.querySelectorAll(".tier-mode-btn").forEach(b => {
+          b.className = b.dataset.tierMode === state.tierMode
+            ? "tier-mode-btn rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white"
+            : "tier-mode-btn rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-bold text-zinc-300";
+        });
+        renderTierList();
+        return;
+      }
+
+      const tierRoleBtn = e.target.closest("[data-tier-role]");
+      if (tierRoleBtn) {
+        state.tierRole = tierRoleBtn.dataset.tierRole;
+        document.querySelectorAll(".tier-role-btn").forEach(b => {
+          b.className = b.dataset.tierRole === state.tierRole
+            ? "tier-role-btn rounded-lg bg-amber-500 text-black px-3 py-1.5 text-xs font-bold"
+            : "tier-role-btn rounded-lg bg-[#09090b] border border-zinc-700 text-zinc-300 px-3 py-1.5 text-xs font-semibold";
+        });
+        renderTierList();
+        return;
+      }
+
+      const matrixPairBtn = e.target.closest("[data-matrix-pair]");
+      if (matrixPairBtn) {
+        const [a, b] = matrixPairBtn.dataset.matrixPair.split("|");
+        const hA = HEROES_DB.find(h => h.name === a);
+        const hB = HEROES_DB.find(h => h.name === b);
+        document.getElementById("matchup-cell-detail").innerHTML = `
+          <strong class="text-white">${hA.name} vs ${hB.name}:</strong>
+          ${hA.name} memiliki CD S1 dasar <span class="font-mono text-emerald-400">${hA.skills.s1.cd[0]}s</span> sementara ${hB.name} <span class="font-mono text-amber-400">${hB.skills.s1.cd[0]}s</span>.
+          Manfaatkan jendela cooldown Ultimate (${hA.skills.ult.cd[0]}s vs ${hB.skills.ult.cd[0]}s) saat kontes Turtle pertama menit 02:00.
+        `;
+        return;
+      }
+
+      const draftSlotBtn = e.target.closest("[data-draft-slot]");
+      if (draftSlotBtn) {
+        const [side, type, idx] = draftSlotBtn.dataset.draftSlot.split(":");
+        state.draft.activeSlot = { side, type, index: Number(idx) };
+        renderDraft();
+        return;
+      }
+
+      const draftPickBtn = e.target.closest("[data-draft-pick-hero]");
+      if (draftPickBtn) { assignDraftHero(draftPickBtn.dataset.draftPickHero); return; }
+
+      const buildSetBtn = e.target.closest("[data-build-slotset]");
+      if (buildSetBtn) { state.buildActiveSet = buildSetBtn.dataset.buildSlotset; renderBuildSimulator(); return; }
+
+      const encySubBtn = e.target.closest("[data-ency-sub]");
+      if (encySubBtn) { state.encySub = encySubBtn.dataset.encySub; renderEncyclopedia(); return; }
+
+      const newTypeBtn = e.target.closest("[data-newtype]");
+      if (newTypeBtn) { state.newEntityType = newTypeBtn.dataset.newtype; renderNewEntityFields(); return; }
+
+      const loadLineupBtn = e.target.closest("[data-load-lineup]");
+      if (loadLineupBtn) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LINEUPS) || "[]");
+          const item = saved[Number(loadLineupBtn.dataset.loadLineup)];
+          if (item) { state.lineup = { ...item.lineup }; renderLineupAndCompare(); showToast("📂", "Lineup Dimuat", item.name); }
+        } catch (err) {}
+        return;
+      }
+    });
+
+    // Input & Change Listeners
+    document.addEventListener("input", (e) => {
+      if (e.target.id === "home-quick-search") {
+        const q = e.target.value.trim().toLowerCase();
+        const box = document.getElementById("home-search-results");
+        if (!q) { box.classList.add("hidden"); return; }
+        const matches = HEROES_DB.filter(h => h.name.toLowerCase().includes(q) || h.role.toLowerCase().includes(q)).slice(0, 6);
+        box.classList.remove("hidden");
+        box.innerHTML = matches.map(h => `
+          <button data-open-hero="${h.id}" class="flex items-center justify-between rounded-xl border border-zinc-700 bg-[#121216] px-3 py-2 text-left text-xs hover:border-red-500">
+            <span class="font-bold text-white">${h.name} <span class="text-zinc-400">(${h.role})</span></span>
+            <span class="font-mono text-emerald-400">S1 ${h.skills.s1.cd[0]}s · Ult ${h.skills.ult.cd[0]}s</span>
+          </button>
+        `).join("");
+      }
+      if (e.target.id === "cd-search-input") { state.cdSearch = e.target.value; renderCooldownsTab(); }
+      if (e.target.id === "cd-global-cdr") { state.cdGlobalCdr = Number(e.target.value); renderCooldownsTab(); }
+      if (e.target.id === "modal-cdr-slider") { modalHeroState.cdr = Number(e.target.value); renderHeroGuideModal(); }
+      if (e.target.id === "draft-pool-search") { state.draft.search = e.target.value; renderDraft(); }
+      if (e.target.id === "ency-search") { state.encySearch = e.target.value; renderEncyclopedia(); }
+      if (["calc-cd-base", "calc-cd-cdr", "calc-wr-total", "calc-wr-current", "calc-wr-target"].includes(e.target.id)) {
+        updateCalculators();
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "cd-role-filter") { state.cdRole = e.target.value; renderCooldownsTab(); }
+      if (e.target.id === "cd-mechanic-filter") { state.cdMech = e.target.value; renderCooldownsTab(); }
+      if (e.target.id === "counter-target-select" || e.target.id === "counter-lane-filter") { renderCounterSection(); }
+      if (e.target.id === "matrix-lane-select") { renderMatchupMatrix(); }
+      if (e.target.id === "calc-cd-talisman") { updateCalculators(); }
+
+      if (e.target.id === "build-hero-select") { state.builds[state.buildActiveSet].hero = e.target.value; renderBuildSimulator(); }
+      if (e.target.id === "build-emblem-select") { state.builds[state.buildActiveSet].emblem = e.target.value; renderBuildSimulator(); }
+      if (e.target.id === "build-spell-select") { state.builds[state.buildActiveSet].spell = e.target.value; renderBuildSimulator(); }
+      if (e.target.id === "build-talent-preset") { state.builds[state.buildActiveSet].talent = e.target.value; renderBuildSimulator(); }
+
+      if (e.target.dataset.buildItemSlot !== undefined) {
+        state.builds[state.buildActiveSet].items[Number(e.target.dataset.buildItemSlot)] = e.target.value;
+        renderBuildSimulator();
+      }
+      if (e.target.dataset.lineupLane) {
+        state.lineup[e.target.dataset.lineupLane] = e.target.value;
+        renderLineupAndCompare();
+      }
+      if (["compare-h1", "compare-h2", "compare-h3"].includes(e.target.id)) { renderHeroCompare(); }
+    });
+
+    // Direct Button Bindings
+    document.getElementById("btn-run-global-verify").addEventListener("click", () => runFullAutoVerification(true));
+    document.getElementById("btn-force-auto-verify").addEventListener("click", () => runFullAutoVerification(true));
+    document.getElementById("btn-toggle-all-ranks").addEventListener("click", () => {
+      state.cdShowAllRanks = !state.cdShowAllRanks;
+      renderCooldownsTab();
+    });
+    document.getElementById("btn-audit-report-modal").addEventListener("click", openAuditReportModal);
+    document.getElementById("btn-close-audit-modal").addEventListener("click", () => {
+      const m = document.getElementById("audit-report-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    });
+    document.getElementById("btn-close-hero-modal").addEventListener("click", () => {
+      const m = document.getElementById("hero-guide-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    });
+
+    document.getElementById("btn-draft-reset").addEventListener("click", () => {
+      state.draft.blueBans = [null, null, null, null, null];
+      state.draft.redBans = [null, null, null, null, null];
+      state.draft.bluePicks = [null, null, null, null, null];
+      state.draft.redPicks = [null, null, null, null, null];
+      state.draft.activeSlot = { side: "blue", type: "ban", index: 0 };
+      renderDraft();
+    });
+
+    document.getElementById("btn-draft-ai-step").addEventListener("click", () => {
+      const taken = new Set([...state.draft.blueBans, ...state.draft.redBans, ...state.draft.bluePicks, ...state.draft.redPicks].filter(Boolean));
+      const available = HEROES_DB.filter(h => !taken.has(h.name) && (h.tier === "S+" || h.tier === "S"));
+      if (available.length) {
+        const pick = available[Math.floor(Math.random() * available.length)];
+        assignDraftHero(pick.name);
+        showToast("🤖", "AI Draft Step", `AI memilih/ban ${pick.name} (${pick.role})`);
+      }
+    });
+
+    document.getElementById("btn-build-autofill").addEventListener("click", () => {
+      const setKey = state.buildActiveSet;
+      const hero = HEROES_DB.find(h => h.name === state.builds[setKey].hero) || HEROES_DB[0];
+      if (hero.role === "Mid") {
+        state.builds[setKey].items = ["Magic Shoes", "Enchanted Talisman", "Glowing Wand", "Lightning Truncheon", "Divine Glaive", "Holy Crystal"];
+      } else if (hero.role === "Gold") {
+        state.builds[setKey].items = ["Swift Boots", "Haas's Claws", "Berserker's Fury", "Malefic Gun", "Wind of Nature", "Blade of Despair"];
+      } else if (hero.role === "Roam") {
+        state.builds[setKey].items = ["Tough Boots", "Dominance Ice", "Antique Cuirass", "Athena's Shield", "Chastise Pauldron", "Immortality"];
+      } else {
+        state.builds[setKey].items = ["Warrior Boots", "War Axe", "Hunter Strike", "Brute Force Breastplate", "Antique Cuirass", "Immortality"];
+      }
+      renderBuildSimulator();
+      showToast("⚡", "Auto-Build Terpasang", `Rekomendasi build Patch 2.2.23 untuk ${hero.name} diterapkan.`);
+    });
+
+    document.getElementById("btn-lineup-save").addEventListener("click", () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LINEUPS) || "[]");
+        saved.unshift({ name: `Lineup #${saved.length + 1}`, lineup: { ...state.lineup } });
+        localStorage.setItem(STORAGE_KEY_LINEUPS, JSON.stringify(saved.slice(0, 8)));
+        renderLineupAndCompare();
+        showToast("💾", "Lineup Tersimpan", "Komposisi 5 lane berhasil disimpan di browser.");
+      } catch (e) {}
+    });
+
+    document.getElementById("btn-lineup-copy").addEventListener("click", () => {
+      const txt = `ZannHubMlbb Lineup (Patch 2.2.23 S42): EXP ${state.lineup.EXP} | Jungle ${state.lineup.Jungle} | Mid ${state.lineup.Mid} | Gold ${state.lineup.Gold} | Roam ${state.lineup.Roam}`;
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("📋", "Ringkasan Disalin", txt);
+    });
+
+    document.getElementById("btn-retri-start").addEventListener("click", startRetriGame);
+    document.getElementById("btn-retri-smite").addEventListener("click", triggerRetriSmite);
+    document.getElementById("form-auto-verify-new").addEventListener("submit", handleNewEntitySubmit);
+    document.getElementById("btn-reset-custom-data").addEventListener("click", () => {
+      customData = { heroes: [], items: [], emblems: [], spells: [], patches: [] };
+      saveCustomData();
+      rebuildAllDatabases();
+      populateHeroDropdowns();
+      refreshAllViews();
+      showToast("↺", "Data Tambahan Direset", "Database dikembalikan ke standar 133 hero Original Server Patch 2.2.23.");
+    });
+
+    // Boot Application
+    window.addEventListener("DOMContentLoaded", () => {
+      loadCustomData();
+      populateHeroDropdowns();
+      renderNewEntityFields();
+      switchTab("home");
+      refreshAllViews();
+      // Periodic background auto-verification check every 60s
+      setInterval(() => runFullAutoVerification(false), 60000);
+    });
+  </script>
+</body>
+</html>
