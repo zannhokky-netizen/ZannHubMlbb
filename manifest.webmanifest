@@ -1,0 +1,23 @@
+{
+  "name": "ZannHubMlbb · Patch 2.2.23 Season 42",
+  "short_name": "ZannHubMlbb",
+  "description": "Database Taktis MLBB 133 Hero Terverifikasi, Draft Simulator, Build & Auto-Verify Engine.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#dc2626",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
