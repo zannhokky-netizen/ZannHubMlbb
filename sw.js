@@ -1,22 +1,16 @@
-/**
- * ZannHubMlbb Service Worker
- * Menyimpan aset statis untuk akses cepat & fallback aman saat offline,
- * namun selalu mengutamakan jaringan (network-first) untuk data patch JSON.
- */
-const CACHE_NAME = "zannmlbb-static-v1";
-const STATIC_ASSETS = [
+const CACHE_NAME = "zannhub-mlbb-v2-2-23-s42";
+const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./data/patch-latest.json",
   "./js/unified-auto-verifier.js",
   "./js/patch-auto-engine.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS).catch(() => {});
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -24,52 +18,21 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  const { request } = event;
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
-
-  // Untuk file data patch JSON: coba ambil terbaru dari jaringan dulu, fallback ke cache jika offline
-  if (url.pathname.endsWith(".json")) {
-    event.respondWith(
-      fetch(request)
-        .then((networkRes) => {
-          if (networkRes && networkRes.ok) {
-            const copy = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return networkRes;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
-  // Untuk aset halaman & skrip: cache-first dengan pembaruan latar belakang
+  if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(request).then((cachedRes) => {
-      const fetchPromise = fetch(request)
-        .then((networkRes) => {
-          if (networkRes && networkRes.ok && url.origin === self.location.origin) {
-            const copy = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return networkRes;
-        })
-        .catch(() => cachedRes);
-
-      return cachedRes || fetchPromise;
-    })
+    fetch(event.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
